@@ -1,3 +1,4 @@
+import { forwardRef } from "react";
 import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
@@ -142,7 +143,7 @@ const styles = sortCx({
   },
 });
 
-export function Button({
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({
   variant = "primary",
   size = "medium",
   iconOnly = false,
@@ -151,9 +152,8 @@ export function Button({
   children,
   className,
   type = "button",
-  ref,
   ...props
-}: ButtonProps) {
+}, ref) {
   return (
     <button
       ref={ref}
@@ -176,10 +176,10 @@ export function Button({
       ) : null}
     </button>
   );
-}
+});
 
 /** Anchor counterpart to Button for navigational actions. */
-export function ButtonLink({
+export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(function ButtonLink({
   variant = "primary",
   size = "medium",
   iconOnly = false,
@@ -187,9 +187,8 @@ export function ButtonLink({
   trailingIcon: Trailing,
   children,
   className,
-  ref,
   ...props
-}: ButtonLinkProps) {
+}, ref) {
   return (
     <a
       ref={ref}
@@ -211,7 +210,7 @@ export function ButtonLink({
       ) : null}
     </a>
   );
-}
+});
 
 /** Style maps, exported for advanced composition and the dev Design Tuner. */
 export const buttonStyles = styles;

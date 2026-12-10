@@ -14,6 +14,10 @@ const destinations = [{ href: "/", label: "总览", icon: RiHome5Line }, ...work
 const sourceSelector = '[data-titlebar-sidebar="desktop"],.workspace-multi-agent > div:first-child > aside';
 const storageKeyDefault = "luokui-ai:desktop:titlebar:d-collapsed";
 
+function imageUrl(image: string | { src: string }) {
+  return typeof image === "string" ? image : image.src;
+}
+
 export interface DesktopWorkspaceShellProps {
   /** Logical workspace URL, including an optional query or fragment. */
   pathname: string;
@@ -51,8 +55,15 @@ function locateSidebar(stage: HTMLElement) {
 export function DesktopWorkspaceShell({ pathname, children, onNavigate, basePath = "", pageTitle, windowControlsInset = 14, initialCollapsed = false, storageKey = storageKeyDefault, className, style }: DesktopWorkspaceShellProps) {
   const [collapsed, setCollapsed] = useState(initialCollapsed);
   const [slot, setSlot] = useState<HTMLSpanElement | null>(null);
-  const root = useRef<HTMLDivElement>(null), stage = useRef<HTMLDivElement>(null), rail = useRef<HTMLElement>(null);
+  const root = useRef<HTMLDivElement>(null), stage = useRef<HTMLDivElement>(null), rail = useRef<HTMLElement | null>(null);
   const toggle = useRef<HTMLButtonElement>(null), moving = useRef<HTMLElement | null>(null);
+  const setRail = useCallback((node: HTMLElement | null) => {
+    rail.current = node;
+    node?.toggleAttribute("inert", !collapsed);
+  }, [collapsed]);
+  const setFallback = useCallback((node: HTMLElement | null) => {
+    node?.toggleAttribute("inert", collapsed);
+  }, [collapsed]);
   const generation = useRef(0), focusSource = useRef(false), navId = useId();
   const theme = useThemeMode();
   const path = pathname.split(/[?#]/, 1)[0] || "/";
@@ -181,7 +192,7 @@ export function DesktopWorkspaceShell({ pathname, children, onNavigate, basePath
         <div className={css.leading}>
           {collapsed ? <nav className={css.tabs} aria-label="工作区视图">{destinations.slice(0, 2).map(({ href, label: name, icon: Icon }) =>
             <a key={href} href={workspaceHref(href, basePath)} aria-current={matches(href) ? "page" : undefined}><Icon aria-hidden="true" />{name}</a>)}{path !== "/" && path !== "/chat" && (businessNav ? <button type="button" title={"打开" + businessNav} aria-label={title + "：" + businessNav} onClick={openBusinessNavigation}>{title}</button> : <span>{title}</span>)}</nav>
-            : <><a className={css.brand} href={workspaceHref("/", basePath)} aria-label="回到工作台总览"><img src={typeof logo === "string" ? logo : logo.src} alt="" /><strong>{workspaceName}</strong></a>
+            : <><a className={css.brand} href={workspaceHref("/", basePath)} aria-label="回到工作台总览"><img src={imageUrl(logo)} alt="" /><strong>{workspaceName}</strong></a>
               <span className={css.divider} /><span className={css.page}><span>工作台　/　</span>{title}</span></>}
         </div>
         <div className={css.actions}>
@@ -191,10 +202,10 @@ export function DesktopWorkspaceShell({ pathname, children, onNavigate, basePath
         </div>
       </header>
       <div className={css.body} id={navId}>
-        <nav ref={rail} aria-label="工作台快捷导航" aria-hidden={!collapsed} inert={!collapsed} className={css.rail}>
-          <a href={workspaceHref("/", basePath)} className={css.railBrand} aria-label="LUOKUI-AI 总览"><img src={typeof logo === "string" ? logo : logo.src} alt="" /></a>{links(true)}
+        <nav ref={setRail} aria-label="工作台快捷导航" aria-hidden={!collapsed} className={css.rail}>
+          <a href={workspaceHref("/", basePath)} className={css.railBrand} aria-label="LUOKUI-AI 总览"><img src={imageUrl(logo)} alt="" /></a>{links(true)}
         </nav>
-        <nav className={css.fallback} aria-label="工作台导航" inert={collapsed} aria-hidden={collapsed}>{links(false)}</nav>
+        <nav ref={setFallback} className={css.fallback} aria-label="工作台导航" aria-hidden={collapsed}>{links(false)}</nav>
         <div ref={stage} className={css.stage}>{children}</div>
       </div>
     </div>

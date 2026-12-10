@@ -1,3 +1,4 @@
+import { forwardRef } from "react";
 import type { ButtonHTMLAttributes, Ref } from "react";
 import { cx, sortCx } from "../../../utils/cx";
 
@@ -77,13 +78,12 @@ const styles = sortCx({
   },
 });
 
-export function CloseButton({
+export const CloseButton = forwardRef<HTMLButtonElement, CloseButtonProps>(function CloseButton({
   size = "xs",
   className,
   type = "button",
-  ref,
   ...props
-}: CloseButtonProps) {
+}, ref) {
   const glyph = GLYPH_SIZE[size];
   const strokeWidth = STROKE_WIDTH[size];
   const inset = GLYPH_INSET[size];
@@ -111,4 +111,4 @@ export function CloseButton({
       </svg>
     </button>
   );
-}
+});

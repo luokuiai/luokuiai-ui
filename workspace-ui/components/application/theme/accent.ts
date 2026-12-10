@@ -82,10 +82,18 @@ function srgbToLinear(c: number) {
   return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 }
 
+export function hexToRgb(hex: string): [number, number, number] | null {
+  const rgb = normalizeHex(hex);
+  if (!rgb) return null;
+  const channel = (offset: number) => parseInt(rgb.slice(offset, offset + 2), 16) / 255;
+  return [channel(1), channel(3), channel(5)];
+}
+
 export function hexToOklch(hex: string): Oklch | null {
-  const m = hex.trim().match(/^#?([0-9a-f]{6})$/i);
-  if (!m) return null;
-  const [r, g, b] = [0, 2, 4].map((i) => srgbToLinear(parseInt(m[1].slice(i, i + 2), 16) / 255));
+  const rgb = hexToRgb(hex);
+  if (!rgb) return null;
+  const [red, green, blue] = rgb;
+  const r = srgbToLinear(red), g = srgbToLinear(green), b = srgbToLinear(blue);
   const l_ = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
   const m_ = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
   const s_ = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
@@ -106,8 +114,8 @@ export const BRAND_SHADE = 500 satisfies AccentShade;
 
 /** "#7C3AED" or "7c3aed" → "#7c3aed"; null for anything else. */
 function normalizeHex(hex: string): string | null {
-  const m = hex.trim().match(/^#?([0-9a-f]{6})$/i);
-  return m ? `#${m[1].toLowerCase()}` : null;
+  const rgb = hex.trim().match(/^#?([0-9a-f]{6})$/i)?.[1];
+  return rgb ? `#${rgb.toLowerCase()}` : null;
 }
 
 /**

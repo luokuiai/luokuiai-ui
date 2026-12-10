@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useRef, useState, type ComponentProps, type ReactNode, type RefObject } from "react";
+import { createContext, useContext, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import {
   Button as AriaButton,
   Dialog as AriaDialog,
@@ -54,8 +54,8 @@ import { useDismissOnOutsidePress, useTriggerToggle } from "../../../utils/use-d
 /* ------------------------------------------------------------------- shell */
 
 interface DropdownContextValue {
-  triggerRef: RefObject<HTMLButtonElement | null>;
-  popoverRef: RefObject<HTMLElement | null>;
+  triggerRef: { readonly current: HTMLButtonElement | null };
+  popoverRef: { readonly current: HTMLElement | null };
 }
 
 const DropdownContext = createContext<DropdownContextValue | null>(null);

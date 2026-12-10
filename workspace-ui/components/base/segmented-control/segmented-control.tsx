@@ -1,7 +1,7 @@
 "use client";
 
 import { useDirection } from "../../foundations/direction/direction";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { forwardRef, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode, Ref } from "react";
 import {
   ToggleButton as AriaToggleButton,
@@ -46,9 +46,9 @@ export interface SegmentedControlProps
 
 type Thumb = { left: number; top: number; width: number; height: number };
 
-export function SegmentedControl({ className, children, variant = "solid", ref, ...props }: SegmentedControlProps) {
+export const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(function SegmentedControl({ className, children, variant = "solid", ...props }, ref) {
   const direction = useDirection();
-  const innerRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement | null>(null);
   const [thumb, setThumb] = useState<Thumb | null>(null);
 
   useIsomorphicLayoutEffect(() => {
@@ -81,7 +81,7 @@ export function SegmentedControl({ className, children, variant = "solid", ref, 
   const setRefs = (node: HTMLDivElement | null) => {
     innerRef.current = node;
     if (typeof ref === "function") ref(node);
-    else if (ref) (ref as { current: HTMLDivElement | null }).current = node;
+    else if (ref) ref.current = node;
   };
 
   return (
@@ -112,19 +112,18 @@ export function SegmentedControl({ className, children, variant = "solid", ref, 
       {children}
     </AriaToggleButtonGroup>
   );
-}
+});
 
 export interface SegmentedControlItemProps extends Omit<AriaToggleButtonProps, "children"> {
   children?: ReactNode;
   ref?: Ref<HTMLButtonElement>;
 }
 
-export function SegmentedControlItem({
+export const SegmentedControlItem = forwardRef<HTMLButtonElement, SegmentedControlItemProps>(function SegmentedControlItem({
   className,
   children,
-  ref,
   ...props
-}: SegmentedControlItemProps) {
+}, ref) {
   return (
     <AriaToggleButton
       ref={ref}
@@ -145,4 +144,4 @@ export function SegmentedControlItem({
       {children}
     </AriaToggleButton>
   );
-}
+});

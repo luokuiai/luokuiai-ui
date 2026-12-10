@@ -1,5 +1,6 @@
 "use client";
 
+import { forwardRef } from "react";
 import type { ReactNode, Ref } from "react";
 import { RiInformationFill } from "@remixicon/react";
 import type { LabelProps as AriaLabelProps } from "react-aria-components";
@@ -31,17 +32,18 @@ export interface LabelProps extends AriaLabelProps {
   ref?: Ref<HTMLLabelElement>;
 }
 
-export function Label({
+export const Label = forwardRef<HTMLLabelElement, LabelProps>(function Label({
   isRequired = false,
   isInvalid: _isInvalid,
   tooltip,
   className,
   children,
   ...props
-}: LabelProps) {
+}, ref) {
   void _isInvalid;
   return (
     <AriaLabel
+      ref={ref}
       data-label="true"
       {...props}
       className={cx(
@@ -67,4 +69,4 @@ export function Label({
       )}
     </AriaLabel>
   );
-}
+});

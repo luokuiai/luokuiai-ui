@@ -12,5 +12,5 @@
     "esModuleInterop": true,
     "resolveJsonModule": true
   },
-  "include": ["workspace-ui/**/*.ts", "workspace-ui/**/*.tsx"]
+  "include": ["workspace-ui/**/*.ts", "workspace-ui/**/*.tsx", "node_modules/next/image-types/global.d.ts"]
 }

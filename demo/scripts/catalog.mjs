@@ -8,7 +8,7 @@ const root = join(dirname(require.resolve('@luokui/ui/package.json')), 'workspac
 const components = join(root, 'components')
 const files = (await readdir(components, { recursive: true }))
   .filter(file => /\.tsx?$/.test(file)).sort()
-const program = ts.createProgram([join(root, 'assets.d.ts'), ...files.map(file => join(components, file))], {
+const program = ts.createProgram([join(root, 'assets.d.ts'), require.resolve('next/image-types/global.d.ts'), ...files.map(file => join(components, file))], {
   target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler,
   jsx: ts.JsxEmit.ReactJSX, strict: true, skipLibCheck: true, allowImportingTsExtensions: true
 })

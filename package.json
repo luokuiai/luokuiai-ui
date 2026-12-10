@@ -24,6 +24,7 @@
     "./workspace.css": "./dist/workspace.css",
     "./sidebar-motion.module.css": "./workspace-ui/styles/sidebar-motion.module.css",
     "./desktop": "./workspace-ui/desktop.ts",
+    "./desktop-layout": "./workspace-ui/components/workspace/desktop-navigation-rail.tsx",
     "./analytics": "./workspace-ui/lib/analytics.ts",
     "./chat": {
       "types": "./dist/integrations/chat.d.ts",
@@ -78,8 +79,8 @@
   },
   "peerDependencies": {
     "next": "^16.4.6",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react": "^18.3.1 || ~19.0.1 || ~19.1.2 || ^19.2.1",
+    "react-dom": "^18.3.1 || ~19.0.1 || ~19.1.2 || ^19.2.1"
   },
   "peerDependenciesMeta": {
     "next": {

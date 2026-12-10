@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { forwardRef } from "react";
 import type { HTMLAttributes, Ref } from "react";
 import { cx, sortCx } from "../../../utils/cx";
 
@@ -50,16 +51,15 @@ const styles = sortCx({
   },
 });
 
-export function Avatar({
+export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar({
   size = "md",
   color = "neutral",
   src,
   alt,
   initials,
   className,
-  ref,
   ...props
-}: AvatarProps) {
+}, ref) {
   return (
     <span
       ref={ref}
@@ -79,4 +79,4 @@ export function Avatar({
       )}
     </span>
   );
-}
+});
