@@ -90,3 +90,12 @@
 .docs-composer-skill { flex: none; }
 .docs-composer-skill > summary { cursor: pointer; list-style: none; padding: 4px 10px; border-radius: 999px; background: var(--color-background-tertiary-default); }
 .docs-composer-skill > div { position: absolute; z-index: 3; inset-inline-start: 8px; inset-block-end: calc(100% + 6px); }
+.docs-module-examples { display: grid; gap: 2rem; max-width: 65rem; margin-block-start: 1.5rem; }
+.docs-module-examples h2 { margin-block-end: .75rem; font-size: 1.25rem; font-weight: 700; scroll-margin-block-start: 5rem; }
+.docs-module-hero {
+  --gradient-button-primary-default: linear-gradient(var(--color-accent-500), var(--color-accent-600));
+  --gradient-button-primary-hover: linear-gradient(var(--color-accent-400), var(--color-accent-500));
+}
+.docs-directory-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .75rem; }
+.docs-directory-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; color: var(--color-text-secondary); font-size: .8125rem; }
+.docs-appearance-example { max-width: 42rem; }
