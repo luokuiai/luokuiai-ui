@@ -99,3 +99,14 @@
 .docs-directory-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .75rem; }
 .docs-directory-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; color: var(--color-text-secondary); font-size: .8125rem; }
 .docs-appearance-example { max-width: 42rem; }
+.docs-desktop-preview { display: flex; min-height: 25rem; max-width: 44rem; margin-block: 1.5rem; border: 1px solid var(--color-separator-border); border-radius: .85rem; overflow: hidden; background: var(--color-background-primary-default); }
+.docs-desktop-panel { flex: 1; min-width: 0; padding: clamp(.8rem, 3vw, 1.5rem); }
+.docs-desktop-panel h2, .docs-desktop-dialog h2 { margin-block-end: .6rem; font-size: 1.25rem; font-weight: 700; }
+.docs-desktop-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding-block: .6rem; border-block-end: 1px solid var(--color-separator-border); }
+.docs-desktop-row kbd { color: var(--color-text-secondary); font-size: .8em; }
+.docs-desktop-presets { padding-block-start: 1rem; }
+.docs-desktop-presets :is(ul, p) { margin-block-start: .5rem; color: var(--color-text-secondary); }
+.docs-desktop-presets li { padding-block: .2rem; }
+.docs-desktop-dialog { position: fixed; inset: 0; margin: auto; width: min(26rem, calc(100% - 2rem)); padding: 1.25rem; border: 1px solid var(--color-separator-border); border-radius: .85rem; color: var(--color-text-primary); background: var(--color-background-primary-default); }
+.docs-desktop-dialog::backdrop { background: rgb(0 0 0 / .45); }
+.docs-desktop-dialog form { display: flex; flex-wrap: wrap; justify-content: end; gap: .5rem; }

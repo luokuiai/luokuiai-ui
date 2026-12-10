@@ -1,5 +1,6 @@
 "use client";
 
+import { forwardRef } from "react";
 import type { ReactNode, Ref } from "react";
 import type { TextProps as AriaTextProps } from "react-aria-components";
 import { Text as AriaText } from "react-aria-components";
@@ -31,16 +32,17 @@ export function hintTextClassName(isInvalid: boolean, className?: string) {
   );
 }
 
-export function HintText({
+export const HintText = forwardRef<HTMLElement, HintTextProps>(function HintText({
   isInvalid = false,
   className,
   ...props
-}: HintTextProps) {
+}, ref) {
   return (
     <AriaText
+      ref={ref}
       slot={isInvalid ? "errorMessage" : "description"}
       {...props}
       className={hintTextClassName(isInvalid, className)}
     />
   );
-}
+});

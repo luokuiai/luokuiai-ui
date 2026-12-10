@@ -1,3 +1,4 @@
+import { forwardRef } from "react";
 import type {
   ButtonHTMLAttributes,
   ComponentType,
@@ -77,13 +78,13 @@ export interface ButtonGroupProps {
   ref?: Ref<HTMLDivElement>;
 }
 
-export function ButtonGroup({ size = "medium", children, className, ref, ...props }: ButtonGroupProps) {
+export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function ButtonGroup({ size = "medium", children, className, ...props }, ref) {
   return (
     <div ref={ref} role="group" data-size={size} className={cx(styles.group, className)} {...props}>
       {children}
     </div>
   );
-}
+});
 
 /* -------------------------------------------------------------------- item */
 
@@ -99,7 +100,7 @@ export interface ButtonGroupItemProps
   ref?: Ref<HTMLButtonElement>;
 }
 
-export function ButtonGroupItem({
+export const ButtonGroupItem = forwardRef<HTMLButtonElement, ButtonGroupItemProps>(function ButtonGroupItem({
   size = "medium",
   selected = false,
   iconOnly = false,
@@ -108,9 +109,8 @@ export function ButtonGroupItem({
   children,
   className,
   type = "button",
-  ref,
   ...props
-}: ButtonGroupItemProps) {
+}, ref) {
   return (
     <button
       ref={ref}
@@ -130,4 +130,4 @@ export function ButtonGroupItem({
       {!iconOnly && Trailing ? <Trailing className={cx(styles.icon[size], directionalIconClass(Trailing))} aria-hidden /> : null}
     </button>
   );
-}
+});

@@ -6,6 +6,7 @@
 
 - 新增 `@luokui/ui/chat-composer` 和 `@luokui/ui/chat-composer.css`，提供基于 AI 对话输入框的布局、可替换的模型选择与技能菜单、资源标签键盘操作，以及运行光带和回复等待动效。
 - 示例站「交互示例 → 公共聊天输入框」新增 AI 对话、图像生成、代码工作台和多代理协作四个调用示例。完整属性与调用说明见 [公共聊天输入框](docs/chat-composer.md)。
+- 新增 `@luokui/ui/desktop-layout` 的固定 60 px 主导航和根入口的 `NativeSelect`。示例站「交互示例 → 桌面导航与设置控件」演示导航插槽、工作步骤选择、开发开关、快捷键按钮和预设搜索。
 
 ## 1.2.0 变更记录
 
@@ -27,7 +28,7 @@
 
 ## 在应用中使用
 
-将以下依赖加入宿主的 `package.json`，用实际提交号替换 `COMMIT_SHA`。私有仓库安装需要 Git 读取权限。组件使用 React 19，源代码需要由应用的构建器转译。
+将以下依赖加入宿主的 `package.json`，用实际提交号替换 `COMMIT_SHA`。私有仓库安装需要 Git 读取权限。应用的构建器需要转译组件源代码。桌面导航和设置控件支持 React/ReactDOM 18.3.1 与示例站的 19.3.0。安装支持的版本范围见 `package.json`，其中 React 19 的最低补丁版本由 AI SDK 的 peer 声明约束。
 
 ```json
 {
@@ -57,6 +58,12 @@ export function Dashboard({ chart }: { chart: AreaChartCardProps }) {
 需要原模板的绝对路径图片时，在应用项目内运行 `npx luokui-ui-assets public`。相同文件会跳过，已有同名文件内容不同时会提示冲突。可对专门生成的目录使用 `--overwrite`。自定义页面也可以从 `@luokui/ui/assets/*` 直接引用图片。
 
 ## 接入桌面工作台
+
+Electron 等宿主可以从 `@luokui/ui/desktop-layout` 导入 `DesktopNavigationRail` 和 `DesktopNavigationItem`。导航栏宽 60 px，提供 `brand`、导航项 `children` 和 `footer` 插槽。宿主传入授权后的导航项，通过按钮原生属性接入路由和 `aria-current="page"`。窗口控件、会话列表、企业 guest 和详情面板由宿主放置。
+
+设置控件可从 `@luokui/ui` 导入。`NativeSelect` 接受原生 `<select>` 的单选字段、选项和 DOM 事件，可将窗口拖拽属性直接传到控件。`Button`、`Input` 和 `Switch` 支持受控用法，`Button` 的 ref 可用于弹窗关闭后恢复焦点。完整接线见 [桌面导航与设置示例](demo/app/(docs)/examples/desktop-layout/previews.tsx)。
+
+Next.js 16 App Router 的工作台模板使用示例站的 React 19 配置。
 
 在现有路由布局中，给 `DesktopWorkspaceShell` 传入当前工作区路径。页面可以组合 `WorkspaceFrame`、`TemplateFrame`，也可直接使用 `WorkspaceOverview`。右栏使用 `RightSidebarControl` 注册操作，按钮出现在当前窗口标题栏最右侧。按需导入 `@luokui/ui/sidebar-motion.module.css` 可在自建面板复用进退动效。
 

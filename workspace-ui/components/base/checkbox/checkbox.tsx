@@ -1,5 +1,6 @@
 "use client";
 
+import { forwardRef } from "react";
 import type { ReactNode, Ref } from "react";
 import { Checkbox as AriaCheckbox } from "react-aria-components";
 import type { CheckboxProps as AriaCheckboxProps } from "react-aria-components";
@@ -34,7 +35,7 @@ export interface CheckboxProps extends Omit<AriaCheckboxProps, "children"> {
   ref?: Ref<HTMLLabelElement>;
 }
 
-export function Checkbox({ className, children, size = "md", ref, ...props }: CheckboxProps) {
+export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(function Checkbox({ className, children, size = "md", ...props }, ref) {
   const s = checkboxSizes[size];
 
   return (
@@ -60,4 +61,4 @@ export function Checkbox({ className, children, size = "md", ref, ...props }: Ch
       )}
     </AriaCheckbox>
   );
-}
+});

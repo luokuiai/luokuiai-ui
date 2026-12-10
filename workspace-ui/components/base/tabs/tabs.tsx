@@ -1,8 +1,8 @@
 "use client";
 
 import { useDirection } from "../../foundations/direction/direction";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { ComponentType, ReactNode, Ref } from "react";
+import { forwardRef, useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { ComponentType, ForwardedRef, ReactNode, Ref } from "react";
 import {
   Tab as AriaTab,
   TabList as AriaTabList,
@@ -45,7 +45,7 @@ export interface TabsProps extends AriaTabsProps {
   ref?: Ref<HTMLDivElement>;
 }
 
-export function Tabs({ className, ref, ...props }: TabsProps) {
+export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs({ className, ...props }, ref) {
   return (
     <AriaTabs
       ref={ref}
@@ -59,7 +59,7 @@ export function Tabs({ className, ref, ...props }: TabsProps) {
       }
     />
   );
-}
+});
 
 export interface TabListProps<T extends object> extends AriaTabListProps<T> {
   ref?: Ref<HTMLDivElement>;
@@ -67,7 +67,7 @@ export interface TabListProps<T extends object> extends AriaTabListProps<T> {
 
 type Underline = { left: number; width: number };
 
-export function TabList<T extends object>({ className, ref, ...props }: TabListProps<T>) {
+function TabListWithRef<T extends object>({ className, ...props }: TabListProps<T>, ref: ForwardedRef<HTMLDivElement>) {
   const direction = useDirection();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [underline, setUnderline] = useState<Underline | null>(null);
@@ -121,6 +121,9 @@ export function TabList<T extends object>({ className, ref, ...props }: TabListP
   );
 }
 
+// Keep the item type parameter available to callers of the forwarded component.
+export const TabList = forwardRef(TabListWithRef) as <T extends object>(props: TabListProps<T>) => ReturnType<typeof TabListWithRef>;
+
 export interface TabProps extends Omit<AriaTabProps, "children"> {
   children?: ReactNode;
   /** Optional leading icon (16px). Inherits the label color. */
@@ -130,7 +133,7 @@ export interface TabProps extends Omit<AriaTabProps, "children"> {
   ref?: Ref<HTMLDivElement>;
 }
 
-export function Tab({ className, children, icon: Icon, count, ref, ...props }: TabProps) {
+export const Tab = forwardRef<HTMLDivElement, TabProps>(function Tab({ className, children, icon: Icon, count, ...props }, ref) {
   return (
     <AriaTab
       ref={ref}
@@ -174,13 +177,13 @@ export function Tab({ className, children, icon: Icon, count, ref, ...props }: T
       )}
     </AriaTab>
   );
-}
+});
 
 export interface TabPanelProps extends AriaTabPanelProps {
   ref?: Ref<HTMLDivElement>;
 }
 
-export function TabPanel({ className, ref, ...props }: TabPanelProps) {
+export const TabPanel = forwardRef<HTMLDivElement, TabPanelProps>(function TabPanel({ className, ...props }, ref) {
   return (
     <AriaTabPanel
       ref={ref}
@@ -193,4 +196,4 @@ export function TabPanel({ className, ref, ...props }: TabPanelProps) {
       }
     />
   );
-}
+});

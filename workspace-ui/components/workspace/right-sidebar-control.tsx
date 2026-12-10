@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useSyncExternalStore, type ReactNode } from "react";
+import { forwardRef, createContext, useContext, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { RiSideBarFill } from "@remixicon/react";
 import { IconButton, type IconButtonProps } from "../base/buttons/icon-button";
@@ -50,9 +50,10 @@ type RightSidebarButtonProps = Omit<IconButtonProps, "icon" | "aria-label"> & {
   controls?: string;
 };
 
-export function RightSidebarButton({ label, expanded, controls, ...props }: RightSidebarButtonProps) {
+export const RightSidebarButton = forwardRef<HTMLButtonElement, RightSidebarButtonProps>(function RightSidebarButton({ label, expanded, controls, ...props }, ref) {
   return (
     <IconButton
+      ref={ref}
       icon={RiSideBarFill}
       className="sidebar-tool-button"
       data-workspace-right-sidebar-toggle
@@ -63,4 +64,4 @@ export function RightSidebarButton({ label, expanded, controls, ...props }: Righ
       {...props}
     />
   );
-}
+});

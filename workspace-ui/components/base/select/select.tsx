@@ -1,7 +1,7 @@
 "use client";
 
-import { createContext, useContext, useLayoutEffect, useRef, useState } from "react";
-import type { ReactNode, Ref } from "react";
+import { createContext, forwardRef, useContext, useLayoutEffect, useRef, useState } from "react";
+import type { ForwardedRef, ReactNode, Ref } from "react";
 import {
   Button as AriaButton,
   ListBox as AriaListBox,
@@ -90,7 +90,7 @@ export interface SelectProps<T extends object>
   ref?: Ref<HTMLDivElement>;
 }
 
-export function Select<T extends object>({
+function SelectWithRef<T extends object>({
   label,
   className,
   triggerClassName,
@@ -100,9 +100,8 @@ export function Select<T extends object>({
   children,
   items,
   renderValue,
-  ref,
   ...props
-}: SelectProps<T>) {
+}: SelectProps<T>, ref: ForwardedRef<HTMLDivElement>) {
   // The popover is `isNonModal`: react-aria's modal scroll lock puts
   // `overflow: hidden` on <html>, which — with this app's `h-full` root —
   // collapses the page scroll position and visibly yanks the sticky
@@ -187,6 +186,9 @@ export function Select<T extends object>({
     </AriaSelect>
   );
 }
+
+// forwardRef erases the item type. Keep inference for items and renderValue.
+export const Select = forwardRef(SelectWithRef) as <T extends object>(props: SelectProps<T>) => ReturnType<typeof SelectWithRef>;
 
 /**
  * The listbox and its top blur. Mounted with the popover, so every opening

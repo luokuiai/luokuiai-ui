@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  forwardRef,
   createContext,
   useContext,
   type ComponentType,
@@ -200,7 +201,7 @@ export function inputFieldClassName(
   );
 }
 
-export function InputBase({
+export const InputBase = forwardRef<HTMLInputElement, InputBaseProps>(function InputBase({
   size: sizeProp,
   leadingIcon: Leading,
   trailingIcon: Trailing,
@@ -208,10 +209,9 @@ export function InputBase({
   trailingAddon,
   fieldClassName,
   className,
-  ref,
   groupRef,
   ...inputProps
-}: InputBaseProps) {
+}, ref) {
   const { direction } = useLocale();
   const ctx = useContext(TextFieldContext);
   const size: InputSize = sizeProp ?? ctx.size ?? "medium";
@@ -242,7 +242,7 @@ export function InputBase({
       </div>
     </AriaGroup>
   );
-}
+});
 
 InputBase.displayName = "InputBase";
 
@@ -278,7 +278,7 @@ export interface InputProps
   inputDir?: "ltr" | "rtl" | "auto";
 }
 
-export function Input({
+export const Input = forwardRef<HTMLInputElement, InputProps>(function Input({
   label,
   hint,
   errorMessage,
@@ -289,11 +289,10 @@ export function Input({
   trailingIcon,
   leadingAddon,
   fieldClassName,
-  ref,
   groupRef,
   className,
   ...textFieldProps
-}: InputProps) {
+}, ref) {
   return (
     <TextField
       {...textFieldProps}
@@ -335,6 +334,6 @@ export function Input({
       )}
     </TextField>
   );
-}
+});
 
 Input.displayName = "Input";

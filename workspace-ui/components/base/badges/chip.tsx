@@ -1,3 +1,4 @@
+import { forwardRef } from "react";
 import type { HTMLAttributes, Ref } from "react";
 import { cx, sortCx } from "../../../utils/cx";
 
@@ -59,13 +60,12 @@ const styles = sortCx({
   color: CHIP_COLORS,
 });
 
-export function Chip({
+export const Chip = forwardRef<HTMLSpanElement, ChipProps>(function Chip({
   variant = "bold",
   color = "neutral",
   className,
-  ref,
   ...props
-}: ChipProps) {
+}, ref) {
   return (
     <span
       ref={ref}
@@ -73,4 +73,4 @@ export function Chip({
       {...props}
     />
   );
-}
+});

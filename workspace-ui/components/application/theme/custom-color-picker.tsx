@@ -23,6 +23,7 @@ import {
   accentSeedHex,
   applyAccent,
   hexToOklch,
+  hexToRgb,
 } from "./accent";
 import { useAccentSelection } from "./use-accent-selection";
 import { cx } from "../../../utils/cx";
@@ -48,9 +49,9 @@ import { cx } from "../../../utils/cx";
 type Hsv = { h: number; s: number; v: number };
 
 function hexToHsv(hex: string): Hsv | null {
-  const m = hex.trim().match(/^#?([0-9a-f]{6})$/i);
-  if (!m) return null;
-  const [r, g, b] = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16) / 255);
+  const rgb = hexToRgb(hex);
+  if (!rgb) return null;
+  const [r, g, b] = rgb;
   const max = Math.max(r, g, b);
   const min = Math.min(r, g, b);
   const d = max - min;

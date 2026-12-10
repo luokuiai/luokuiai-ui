@@ -1,3 +1,4 @@
+import { forwardRef } from "react";
 import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
@@ -69,14 +70,13 @@ const styles = sortCx({
   },
 });
 
-export function IconButton({
+export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton({
   icon: Icon,
   size = "medium",
   className,
   type = "button",
-  ref,
   ...props
-}: IconButtonProps) {
+}, ref) {
   return (
     <button
       ref={ref}
@@ -87,16 +87,15 @@ export function IconButton({
       <Icon className={cx(styles.icon[size], directionalIconClass(Icon))} aria-hidden />
     </button>
   );
-}
+});
 
 /** Anchor counterpart to IconButton for external and navigational actions. */
-export function IconLinkButton({
+export const IconLinkButton = forwardRef<HTMLAnchorElement, IconLinkButtonProps>(function IconLinkButton({
   icon: Icon,
   size = "medium",
   className,
-  ref,
   ...props
-}: IconLinkButtonProps) {
+}, ref) {
   return (
     <a
       ref={ref}
@@ -106,4 +105,4 @@ export function IconLinkButton({
       <Icon className={cx(styles.icon[size], directionalIconClass(Icon))} aria-hidden />
     </a>
   );
-}
+});
