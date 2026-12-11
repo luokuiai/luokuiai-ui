@@ -47,3 +47,5 @@ export const DesktopNavigationItem = forwardRef<HTMLButtonElement, DesktopNaviga
     </button>
   );
 });
+
+export * from "./desktop-navigation-icons";
