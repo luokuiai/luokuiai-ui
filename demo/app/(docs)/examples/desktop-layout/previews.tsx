@@ -1,40 +1,19 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { RiSearchLine } from '@remixicon/react'
-import {
-  Button,
-  DesktopNavigationAgentsIcon,
-  DesktopNavigationChatIcon,
-  DesktopNavigationCodeIcon,
-  DesktopNavigationComponentsIcon,
-  DesktopNavigationHomeIcon,
-  DesktopNavigationImageIcon,
-  DesktopNavigationLabIcon,
-  DesktopNavigationProjectsIcon,
-  DesktopNavigationSettingsIcon,
-  DesktopNavigationUsageIcon,
-  Input,
-  NativeSelect,
-  Switch,
-} from '@luokui/ui'
+import { RiChat3Line, RiPuzzleLine, RiSearchLine, RiSettings3Line, RiTimerLine } from '@remixicon/react'
+import { Button, Input, NativeSelect, Switch } from '@luokui/ui'
 import { DesktopNavigationItem, DesktopNavigationRail } from '@luokui/ui/desktop-layout'
 
 const destinations = [
-  { label: '总览', icon: DesktopNavigationHomeIcon },
-  { label: 'AI 对话', icon: DesktopNavigationChatIcon },
-  { label: '多代理协作', icon: DesktopNavigationAgentsIcon },
-  { label: '代码工作台', icon: DesktopNavigationCodeIcon },
-  { label: '图像生成', icon: DesktopNavigationImageIcon },
-  { label: '用量分析', icon: DesktopNavigationUsageIcon },
-  { label: '任务看板', icon: DesktopNavigationProjectsIcon },
-  { label: '组件实验室', icon: DesktopNavigationLabIcon },
-  { label: '组件目录', icon: DesktopNavigationComponentsIcon },
+  { label: 'AI 对话', icon: RiChat3Line },
+  { label: '插件', icon: RiPuzzleLine },
+  { label: '自动化任务', icon: RiTimerLine },
 ]
 const presets = ['代码审查', '资料整理', '任务规划']
 
 export function DesktopLayoutExample() {
-  const [page, setPage] = useState('总览')
+  const [page, setPage] = useState('设置')
   const [workSteps, setWorkSteps] = useState('auto')
   const [developerTools, setDeveloperTools] = useState(false)
   const [query, setQuery] = useState('')
@@ -46,7 +25,7 @@ export function DesktopLayoutExample() {
   return <section className="docs-desktop-preview" aria-label="桌面布局示例">
     <DesktopNavigationRail aria-label="工作台主导航" brand={<img src="/luokui-ai-logo.png" width={24} height={24} alt="LUOKUI AI" />}
       footer={<DesktopNavigationItem aria-label="设置" title="设置" aria-current={page === '设置' ? 'page' : undefined} onClick={() => setPage('设置')}>
-        <DesktopNavigationSettingsIcon aria-hidden />
+        <RiSettings3Line aria-hidden />
       </DesktopNavigationItem>}>
       {destinations.map(({ label, icon: Icon }) => (
         <DesktopNavigationItem key={label} aria-label={label} title={label} aria-current={page === label ? 'page' : undefined} onClick={() => setPage(label)}>
