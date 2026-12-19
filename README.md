@@ -5,6 +5,8 @@
 ## 待发布变更
 
 - 新增 `@luokui/ui/tokens.css`，以纯 CSS（hex / rgba，兼容 Chromium 108+）导出管理后台深海青配色令牌（含浅色 `:root`、深色 `.dark` 及通过 `data-lk-theme="classic-blue" | "emerald" | "violet"` 切换的工作台预设），作为宿主应用的配色唯一来源；请在宿主基础样式之后导入。
+- 新增 `@luokui/ui/tokens-bisheng.css`（由 `scripts/build-bisheng-bridge.mjs` 基于 `tokens.css` 生成），将配色令牌转换为毕昇所需的 `rgb-triple`、`hsl-triple` 和 `hex` 格式，并包含深色反转色阶与三套主题预设。
+- 新增 `@luokui/ui/admin.css`，提供与框架无关的管理后台布局样式（236px/60px 分组侧栏、圆角内嵌主面板、吸顶顶栏、语言切换、⌘K 触发器、表格、卡片、标签页与移动端折叠），颜色统一引用 `@luokui/ui/tokens.css`。
 - 新增 `@luokui/ui/chat-composer` 和 `@luokui/ui/chat-composer.css`，提供基于 AI 对话输入框的布局、可替换的模型选择与技能菜单、资源标签键盘操作，以及运行光带和回复等待动效。
 - 示例站「交互示例 → 公共聊天输入框」新增 AI 对话、图像生成、代码工作台和多代理协作四个调用示例。完整属性与调用说明见 [公共聊天输入框](docs/chat-composer.md)。
 - 新增 `@luokui/ui/desktop-layout` 的固定 60 px 主导航和根入口的 `NativeSelect`。示例站「交互示例 → 桌面导航与设置控件」演示导航插槽、工作步骤选择、开发开关、快捷键按钮和预设搜索。

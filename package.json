@@ -54,6 +54,8 @@
       "default": "./dist/integrations/presentation.js"
     },
     "./tokens.css": "./dist/integrations/tokens.css",
+    "./tokens-bisheng.css": "./dist/integrations/tokens-bisheng.css",
+    "./admin.css": "./dist/integrations/admin.css",
     "./package.json": "./package.json"
   },
   "bin": {
@@ -70,7 +72,7 @@
     "demo"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.integrations.json && node scripts/build-styles.mjs",
+    "build": "tsc -p tsconfig.integrations.json && node scripts/build-styles.mjs && node scripts/build-bisheng-bridge.mjs",
     "prepare": "npm run build",
     "typecheck": "tsc -p tsconfig.workspace.json",
     "typecheck:workspace": "npm run typecheck",

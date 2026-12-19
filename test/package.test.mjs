@@ -28,7 +28,7 @@ test('package entry points expose original source modules and built styles', asy
   ]) {
     await access(new URL(import.meta.resolve(`@luokui/ui/components/${path}`)))
   }
-  for (const name of ['desktop', 'desktop-layout', 'sidebar-motion.module.css', 'chat', 'chat-bisheng.css', 'chat-composer', 'chat-composer.css', 'dashboard', 'presentation', 'activity-heatmap', 'activity-heatmap.css', 'tokens.css']) {
+  for (const name of ['desktop', 'desktop-layout', 'sidebar-motion.module.css', 'chat', 'chat-bisheng.css', 'chat-composer', 'chat-composer.css', 'dashboard', 'presentation', 'activity-heatmap', 'activity-heatmap.css', 'tokens.css', 'tokens-bisheng.css', 'admin.css']) {
     await access(new URL(import.meta.resolve(`@luokui/ui/${name}`)))
   }
 })

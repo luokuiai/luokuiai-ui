@@ -1,0 +1,985 @@
+/* ---------------------------------------------------------------------------
+ * LUOKUI Admin Console Layout & Surface Styles (Plain CSS Export)
+ *
+ * Host-framework-agnostic chrome, navigation rail, inset main panel, sticky
+ * topbar, command trigger, tables, cards, tabs, and empty states.
+ *
+ * Companion stylesheet: import `@luokui/ui/tokens.css` before this file.
+ * Compatibility: plain hex / rgba() / var() only; safe for Chromium 108+.
+ * --------------------------------------------------------------------------- */
+
+.luokui-admin-shell {
+  --admin-rail-width: 236px;
+  --admin-rail-collapsed-width: 60px;
+  --admin-ink: var(--color-text-primary);
+  --admin-secondary: var(--color-text-secondary);
+  --admin-muted: var(--color-text-tertiary);
+  --admin-surface: var(--color-background-secondary-default);
+  --admin-surface-subtle: var(--color-background-secondary-default);
+  --admin-panel-bg: var(--color-background-primary-default);
+  --admin-divider: var(--color-separator-border);
+  --admin-table-border: var(--color-border-table);
+  --admin-caption-size: 0.75rem;
+  --admin-caption-leading: 1rem;
+  --admin-description-size: 0.8125rem;
+  --admin-description-leading: 1.125rem;
+  --admin-body-size: 0.875rem;
+  --admin-body-leading: 1.25rem;
+  --admin-title-size: 1rem;
+  --admin-title-leading: 1.375rem;
+  --admin-h2-size: 1.25rem;
+  --admin-h2-leading: 1.75rem;
+  --admin-radius-sm: 0.375rem;
+  --admin-radius-md: 0.5rem;
+  --admin-radius-2lg: 0.625rem;
+  --admin-radius-panel: 1rem;
+  --admin-shadow-card: 0 1px 1px 0 rgba(0, 0, 0, 0.05);
+  --admin-shadow-popup: 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --luokui-build-inset: clamp(16px, 2.5vw, 32px);
+
+  display: grid;
+  grid-template:
+    'license license' auto
+    'navigation panel' minmax(0, 1fr)
+    / var(--admin-rail-width) minmax(0, 1fr);
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--admin-surface);
+  color: var(--admin-ink);
+  font-size: var(--admin-body-size);
+  line-height: var(--admin-body-leading);
+}
+
+.dark .luokui-admin-shell {
+  --admin-shadow-card: 0 1px 1px 0 rgba(0, 0, 0, 0.16);
+  --admin-shadow-popup: 0 4px 6px -2px rgba(0, 0, 0, 0.16), 0 10px 15px -3px rgba(0, 0, 0, 0.28);
+}
+
+.luokui-admin-license {
+  grid-area: license;
+}
+
+/* ---------- Sidebar navigation rail (236px expanded / 60px collapsed) ---------- */
+
+.luokui-admin-sidebar {
+  grid-area: navigation;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 12px 10px 10px;
+  overflow: hidden;
+  background: var(--admin-surface);
+  transition: width 180ms cubic-bezier(0.2, 0, 0, 1), padding 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.luokui-admin-brand {
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-height: 40px;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 10px;
+  padding-inline: 6px;
+}
+
+.luokui-admin-wordmark {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.luokui-admin-cmdk-trigger {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  margin-block-end: 12px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-button-default);
+  border-radius: var(--admin-radius-2lg);
+  background: var(--color-background-primary-default);
+  color: var(--admin-secondary);
+  font-size: var(--admin-description-size);
+  line-height: var(--admin-description-leading);
+  box-shadow: var(--admin-shadow-card);
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.luokui-admin-cmdk-trigger:hover {
+  border-color: var(--color-border-button-hover);
+  color: var(--admin-ink);
+}
+
+.luokui-admin-cmdk-trigger:focus-visible {
+  outline: 2px solid var(--color-border-focus-ring);
+  outline-offset: 1px;
+}
+
+.luokui-admin-cmdk-trigger > svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--admin-muted);
+}
+
+.luokui-admin-cmdk-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.luokui-admin-cmdk-kbd {
+  flex: none;
+  padding: 1px 5px;
+  border-radius: var(--admin-radius-sm);
+  background: var(--color-kbd-subtle-background);
+  color: var(--color-kbd-foreground);
+  font-size: 11px;
+  line-height: 1.4;
+  font-family: inherit;
+}
+
+.luokui-admin-nav {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-block-end: 8px;
+}
+
+.luokui-admin-nav-group {
+  margin-block-end: 14px;
+}
+
+.luokui-admin-nav-group:last-child {
+  margin-block-end: 0;
+}
+
+.luokui-admin-nav-group-label {
+  padding: 4px 10px 6px;
+  color: var(--admin-muted);
+  font-size: 11px;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.luokui-admin-nav-group-divider {
+  display: none;
+  height: 1px;
+  margin: 8px 6px;
+  background: var(--admin-divider);
+}
+
+.luokui-admin-nav-link {
+  display: flex;
+  min-block-size: 34px;
+  min-inline-size: 0;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: 2px;
+  padding: 6px 10px;
+  border-radius: var(--admin-radius-2lg);
+  color: var(--admin-secondary);
+  font-size: var(--admin-body-size);
+  line-height: var(--admin-body-leading);
+  font-weight: 400;
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.luokui-admin-nav-link > svg {
+  flex: none;
+  inline-size: 1.0625rem;
+  block-size: 1.0625rem;
+}
+
+.luokui-admin-nav-link > span {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.luokui-admin-nav-link:hover {
+  background: var(--color-background-tertiary-default);
+  color: var(--admin-ink);
+}
+
+.luokui-admin-nav-link:focus-visible {
+  outline: 2px solid var(--color-border-focus-ring);
+  outline-offset: -2px;
+}
+
+.luokui-admin-nav-link.active {
+  background: linear-gradient(180deg, var(--color-accent-600) 0%, var(--color-accent-800) 100%);
+  color: var(--color-text-white);
+  font-weight: 500;
+  box-shadow: var(--admin-shadow-card);
+}
+
+.luokui-admin-nav-link.active:hover {
+  background: linear-gradient(180deg, var(--color-accent-500) 0%, var(--color-accent-700) 100%);
+  color: var(--color-text-white);
+}
+
+.luokui-admin-sidebar-footer {
+  flex: none;
+  margin-block-start: 8px;
+  padding: 10px 10px 4px;
+  border-block-start: 1px solid var(--admin-divider);
+  color: var(--admin-muted);
+  font-size: var(--admin-caption-size);
+  line-height: var(--admin-caption-leading);
+}
+
+.luokui-admin-sidebar-footer-title {
+  color: var(--admin-secondary);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.luokui-admin-sidebar-footer-meta {
+  margin-block-start: 2px;
+  color: var(--admin-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Inset main panel (white rounded-2xl card) ---------- */
+
+.luokui-admin-panel {
+  grid-area: panel;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  margin: 8px 8px 8px 0;
+  border: 1px solid var(--admin-divider);
+  border-radius: var(--admin-radius-panel);
+  background: var(--admin-panel-bg);
+  box-shadow: var(--admin-shadow-card);
+  overflow: hidden;
+}
+
+/* ---------- Topbar inside inset panel ---------- */
+
+.luokui-admin-header {
+  flex: none;
+  position: sticky;
+  top: 0;
+  z-index: 21;
+  border-block-end: 1px solid var(--admin-divider);
+  background: var(--admin-panel-bg);
+}
+
+.luokui-admin-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+  align-items: center;
+  min-height: 52px;
+  gap: 12px;
+  padding-inline: clamp(16px, 2vw, 24px);
+}
+
+.luokui-admin-location,
+.luokui-admin-actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.luokui-admin-location {
+  grid-column: 1;
+  font-size: var(--admin-body-size);
+  line-height: var(--admin-body-leading);
+  color: var(--admin-muted);
+  white-space: nowrap;
+}
+
+.luokui-admin-location h1 {
+  font-size: var(--admin-body-size);
+  line-height: var(--admin-body-leading);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--admin-ink);
+  font-weight: 500;
+}
+
+.luokui-admin-section-actions {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.luokui-admin-section-actions:empty {
+  display: none;
+}
+
+.luokui-admin-actions {
+  grid-column: 3;
+  justify-self: end;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.luokui-admin-shell :where(.luokui-admin-location, .luokui-admin-nav, .luokui-admin-actions) {
+  font-size: var(--admin-body-size);
+}
+
+.luokui-admin-settings {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  place-items: center;
+  border-radius: var(--admin-radius-md);
+  color: var(--admin-secondary);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.luokui-admin-settings:hover {
+  background: var(--color-background-tertiary-default);
+  color: var(--admin-ink);
+}
+
+.luokui-admin-theme {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--color-theme-toggle-sidebar-background);
+}
+
+.luokui-admin-theme button {
+  border-radius: 50%;
+}
+
+.luokui-admin-theme button[aria-pressed='true'] {
+  background: var(--color-theme-toggle-sidebar-selected-background);
+  box-shadow: var(--admin-shadow-card);
+}
+
+.luokui-admin-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--admin-radius-md);
+  background: var(--color-segmented-control-background);
+}
+
+.luokui-admin-lang button {
+  height: 26px;
+  padding-inline: 8px;
+  border: 0;
+  border-radius: var(--admin-radius-sm);
+  background: transparent;
+  color: var(--admin-secondary);
+  font-size: var(--admin-caption-size);
+  line-height: var(--admin-caption-leading);
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.luokui-admin-lang button:hover {
+  color: var(--admin-ink);
+}
+
+.luokui-admin-lang button[aria-checked='true'] {
+  background: var(--color-segmented-control-selected-background);
+  color: var(--admin-ink);
+  font-weight: 500;
+  box-shadow: var(--admin-shadow-card);
+}
+
+.luokui-admin-lang button:focus-visible {
+  outline: 2px solid var(--color-border-focus-ring);
+  outline-offset: -1px;
+}
+
+.luokui-admin-preferences {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.luokui-admin-profile {
+  min-width: 0;
+}
+
+.luokui-admin-location .luokui-admin-nav-toggle {
+  display: none;
+}
+
+.luokui-admin-topbar-cmdk {
+  display: none;
+}
+
+/* ---------- Content area ---------- */
+
+.luokui-admin-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: var(--admin-panel-bg);
+}
+
+.luokui-admin-build-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.luokui-admin-build-tabs {
+  flex: none;
+  padding: 16px var(--luokui-build-inset) 12px;
+  background: var(--admin-panel-bg);
+}
+
+.luokui-admin-build-outlet {
+  flex: 1;
+  min-height: 0;
+}
+
+.luokui-admin-page-inset {
+  padding-inline: var(--luokui-build-inset);
+}
+
+.luokui-admin-list-controls {
+  --admin-list-control-gap: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--admin-list-control-gap);
+  margin-block-end: 1rem;
+}
+
+/* ---------- Scoped page typography, tabs, filters, cards, empty states ---------- */
+
+.luokui-admin-content :is(h1, .luokui-admin-page-title) {
+  color: var(--admin-ink);
+}
+
+.luokui-admin-content :is(
+  [data-admin-section] > div > h1,
+  .luokui-admin-page-title
+) {
+  font-size: var(--admin-h2-size);
+  line-height: var(--admin-h2-leading);
+  font-weight: 500;
+}
+
+.luokui-admin-content [role='tablist'] {
+  gap: 4px;
+}
+
+.luokui-admin-content [role='tab'] {
+  font-size: var(--admin-body-size);
+  line-height: var(--admin-body-leading);
+  color: var(--admin-secondary);
+}
+
+.luokui-admin-content [role='tab'][aria-selected='true'],
+.luokui-admin-content [role='tab'][data-state='active'] {
+  color: var(--admin-ink);
+  font-weight: 500;
+}
+
+.luokui-build-apps {
+  padding: 4px var(--luokui-build-inset, 24px) 0;
+}
+
+.luokui-build-apps-caption {
+  padding-inline: var(--luokui-build-inset, 24px);
+}
+
+.luokui-build-app-filters :is(input, button, [role='combobox']),
+.luokui-admin-build-tabs button,
+.luokui-admin-page-tabs [role='tab'],
+.luokui-admin-section-actions .build-tab button,
+#approval-header-menu button {
+  font-size: var(--admin-body-size);
+  line-height: var(--admin-body-leading);
+}
+
+.luokui-admin-page-tabs [role='tab'] {
+  font-weight: 400;
+}
+
+.luokui-admin-page-tabs [role='tab'][aria-selected='true'] {
+  font-weight: 500;
+}
+
+.luokui-admin-filter-text :is(input, [role='combobox']):not(:disabled, [aria-disabled='true']),
+.luokui-build-app-filters .luokui-build-tag-filter:not(:has(input:disabled)),
+.luokui-admin-filter-text input:not(:disabled)::placeholder {
+  color: var(--admin-secondary);
+}
+
+.luokui-admin-filter-text :is(input, [role='combobox']) {
+  font-weight: 400;
+}
+
+.luokui-admin-filter-text input:not(:disabled)::placeholder {
+  opacity: 1;
+}
+
+.luokui-build-app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+}
+
+.luokui-build-app-grid .luokui-build-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 206px;
+  border: 1px solid var(--admin-divider);
+  border-radius: var(--admin-radius-panel);
+  background: var(--admin-panel-bg);
+  color: var(--admin-ink);
+  box-shadow: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.luokui-build-app-grid .luokui-build-card:hover {
+  border-color: var(--color-border-button-hover);
+  background: var(--color-background-primary-hover);
+  box-shadow: none;
+}
+
+.luokui-build-card .luokui-build-card-header {
+  gap: 8px;
+  padding: 16px 16px 8px;
+}
+
+.luokui-build-card .luokui-build-card-top {
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 0;
+}
+
+.luokui-build-card-operation-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-inline-size: 0;
+  min-block-size: 28px;
+}
+
+.luokui-build-card-version {
+  min-inline-size: 0;
+}
+
+.luokui-build-card-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+
+.luokui-build-card .luokui-build-card-title,
+.luokui-build-card-create h3 {
+  min-inline-size: 0;
+  color: var(--admin-ink);
+  font-size: var(--admin-title-size);
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.luokui-build-card .luokui-build-card-summary {
+  height: auto;
+  min-height: 42px;
+  overflow: hidden;
+  padding: 0 16px 8px;
+}
+
+.luokui-build-card .luokui-build-card-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: clip;
+  overflow-wrap: anywhere;
+}
+
+.luokui-build-card .luokui-build-card-description,
+.luokui-build-card-create p,
+.luokui-build-apps-caption p {
+  color: var(--admin-secondary);
+  font-size: var(--admin-description-size);
+  line-height: 1.5;
+}
+
+.luokui-build-description-tip {
+  z-index: 1200;
+  pointer-events: auto;
+  max-inline-size: min(400px, calc(100vw - 32px));
+  padding: 8px 12px;
+  border: 1px solid var(--admin-divider);
+  border-radius: var(--admin-radius-md);
+  background: var(--admin-panel-bg);
+  color: var(--admin-ink);
+  box-shadow: var(--admin-shadow-popup);
+  font-size: var(--admin-description-size);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.luokui-build-card .luokui-build-card-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  align-self: stretch;
+  height: auto;
+  gap: 6px;
+  margin-block-start: auto;
+  padding: 4px 16px 12px;
+}
+
+.luokui-build-card .luokui-build-card-tags {
+  min-width: 0;
+}
+
+.luokui-build-card .luokui-build-card-meta {
+  display: flex;
+  align-items: center;
+  min-block-size: 26px;
+}
+
+.luokui-build-card .luokui-build-card-author {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  color: var(--admin-muted);
+}
+
+.luokui-build-card .luokui-build-card-author > span,
+.luokui-build-card .luokui-build-version,
+.luokui-build-card .luokui-build-version-select,
+.luokui-build-card .luokui-build-card-type > * {
+  font-size: var(--admin-caption-size);
+  line-height: 1.4;
+}
+
+.luokui-build-card .luokui-build-card-author > span:first-of-type,
+.luokui-build-card .luokui-build-version {
+  color: var(--admin-muted);
+}
+
+.luokui-build-card .luokui-build-card-author > span:last-child {
+  color: var(--admin-secondary);
+}
+
+.luokui-build-card-type {
+  flex: none;
+}
+
+.luokui-build-app-grid .luokui-build-card-create {
+  background: var(--color-background-secondary-default);
+  border-color: var(--color-border-button-hover);
+}
+
+.luokui-build-card-create > :nth-child(2) {
+  height: auto;
+  min-height: 36px;
+}
+
+.luokui-build-card-create > :last-child {
+  height: auto;
+  margin-block-start: auto;
+}
+
+/* ---------- Tables (explicit .luokui-admin-table + scoped native tables) ---------- */
+
+.luokui-admin-table-region {
+  min-inline-size: 0;
+  border: 1px solid var(--admin-table-border);
+  border-radius: var(--admin-radius-2lg);
+  background: var(--admin-panel-bg);
+  overflow: hidden;
+}
+
+.luokui-admin-table,
+.luokui-admin-content table {
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+  color: var(--admin-ink);
+  font-size: var(--admin-description-size);
+  line-height: var(--admin-description-leading);
+  font-variant-numeric: tabular-nums;
+}
+
+.luokui-admin-table > :is(thead, tbody, tfoot) > tr > :is(th, td),
+.luokui-admin-content table > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 12px;
+  border-block-end: 1px solid var(--admin-table-border);
+}
+
+.luokui-admin-table > thead > tr > th,
+.luokui-admin-content table > thead > tr > th {
+  background-color: var(--color-background-secondary-default);
+  color: var(--admin-secondary);
+  font-size: var(--admin-caption-size);
+  line-height: var(--admin-caption-leading);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.luokui-admin-table > tbody > tr:last-child > :is(th, td),
+.luokui-admin-content table > tbody > tr:last-child > :is(th, td) {
+  border-block-end: 0;
+}
+
+.luokui-admin-table > tbody > tr:not([data-hoverable='false']):hover,
+.luokui-admin-content table > tbody > tr:not([data-hoverable='false']):hover {
+  background-color: var(--color-background-secondary-default);
+}
+
+.luokui-admin-table > tbody > tr[data-state='selected'],
+.luokui-admin-content table > tbody > tr[data-state='selected'] {
+  background-color: var(--color-accent-50);
+}
+
+.dark .luokui-admin-table > tbody > tr[data-state='selected'],
+.dark .luokui-admin-content table > tbody > tr[data-state='selected'] {
+  background-color: var(--color-accent-950);
+}
+
+.luokui-admin-table > caption,
+.luokui-admin-content table > caption {
+  margin-block-start: 12px;
+  color: var(--admin-secondary);
+}
+
+/* ---------- Module surface refinements ---------- */
+
+.luokui-admin-content[data-admin-section='dashboard'],
+.luokui-admin-content[data-admin-section='dataset'],
+.luokui-admin-content[data-admin-section='evaluation'],
+.luokui-admin-content[data-admin-section='label'],
+.luokui-admin-content[data-admin-section='log'],
+.luokui-admin-content[data-admin-section='approval'],
+.luokui-admin-content[data-admin-section='sys'],
+.luokui-admin-content[data-admin-section='tenant'],
+.luokui-admin-content[data-admin-section='dsh'],
+.luokui-admin-content[data-admin-section='model'],
+.luokui-admin-content[data-admin-section='knowledge'] {
+  background: var(--admin-panel-bg);
+}
+
+/* ---------- Collapsed rail (desktop >= 1024px) ---------- */
+
+@media (min-width: 1024px) {
+  .luokui-admin-shell[data-rail-collapsed='true'] {
+    --admin-rail-width: var(--admin-rail-collapsed-width);
+  }
+
+  .luokui-admin-shell[data-rail-collapsed='true'] .luokui-admin-sidebar {
+    padding-inline: 8px;
+  }
+
+  .luokui-admin-shell[data-rail-collapsed='true'] .luokui-admin-brand,
+  .luokui-admin-shell[data-rail-collapsed='true'] .luokui-admin-nav-link,
+  .luokui-admin-shell[data-rail-collapsed='true'] .luokui-admin-cmdk-trigger {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .luokui-admin-shell[data-rail-collapsed='true'] .luokui-admin-nav-group-divider {
+    display: block;
+  }
+
+  .luokui-admin-shell[data-rail-collapsed='true'] :is(
+    .luokui-admin-wordmark,
+    .luokui-admin-nav-link span,
+    .luokui-admin-nav-group-label,
+    .luokui-admin-cmdk-label,
+    .luokui-admin-cmdk-kbd,
+    .luokui-admin-sidebar-footer
+  ) {
+    display: none;
+  }
+}
+
+/* ---------- Tablet & mobile (< 1024px): sidebar hides behind trigger ---------- */
+
+@media (max-width: 1023px) {
+  .luokui-admin-shell {
+    grid-template:
+      'license' auto
+      'navigation' auto
+      'panel' minmax(0, 1fr)
+      / minmax(0, 1fr);
+  }
+
+  .luokui-admin-panel {
+    margin: 0;
+    border-radius: 0;
+    border-width: 0;
+  }
+
+  .luokui-admin-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 8px;
+    padding-inline: 12px;
+  }
+
+  .luokui-admin-location,
+  .luokui-admin-actions {
+    min-height: 52px;
+  }
+
+  .luokui-admin-location .luokui-admin-nav-toggle {
+    display: inline-flex;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .luokui-admin-section-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .luokui-admin-section-actions > div {
+    height: auto;
+    min-height: 44px;
+  }
+
+  .luokui-admin-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .luokui-admin-sidebar {
+    display: none;
+    padding: 8px 12px;
+    border-block-end: 1px solid var(--admin-divider);
+  }
+
+  .luokui-admin-shell[data-navigation-open='true'] .luokui-admin-sidebar {
+    display: flex;
+    max-height: 52vh;
+    max-height: 52dvh;
+    overflow-y: auto;
+  }
+
+  .luokui-admin-brand,
+  .luokui-admin-sidebar-footer {
+    display: none;
+  }
+
+  .luokui-admin-nav-group {
+    margin-block-end: 8px;
+  }
+
+  .luokui-admin-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(148px, 100%), 1fr));
+    gap: 4px;
+    overscroll-behavior: contain;
+    padding: 0;
+  }
+
+  .luokui-admin-nav-group {
+    display: contents;
+  }
+
+  .luokui-admin-nav-group-label {
+    grid-column: 1 / -1;
+    padding-top: 8px;
+  }
+
+  .luokui-admin-nav-link {
+    min-height: 40px;
+    margin: 0;
+  }
+
+  .luokui-admin-content,
+  .luokui-admin-content.overflow-clip {
+    overflow: auto;
+  }
+
+  .luokui-admin-build-tabs {
+    padding-block: 12px;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .luokui-admin-context,
+  .luokui-admin-actions-divider,
+  .luokui-admin-profile-name,
+  .luokui-admin-settings,
+  .luokui-admin-lang {
+    display: none;
+  }
+
+  .luokui-admin-preferences {
+    display: none;
+  }
+
+  .luokui-admin-shell[data-navigation-open='true'] .luokui-admin-preferences {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-block: 8px;
+    border-block-start: 1px solid var(--admin-divider);
+  }
+
+  .luokui-admin-shell[data-navigation-open='true'] .luokui-admin-lang {
+    display: inline-flex;
+  }
+
+  .luokui-admin-location .luokui-admin-nav-toggle,
+  .luokui-admin-profile button,
+  .luokui-admin-nav-link {
+    min-height: 44px;
+  }
+
+  .luokui-admin-nav-link {
+    min-width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luokui-admin-sidebar,
+  .luokui-admin-cmdk-trigger,
+  .luokui-admin-nav-link,
+  .luokui-admin-settings,
+  .luokui-admin-lang button,
+  .luokui-build-app-grid .luokui-build-card {
+    transition: none;
+  }
+}
