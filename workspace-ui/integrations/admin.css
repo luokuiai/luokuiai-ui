@@ -418,15 +418,18 @@
   user-select: none;
 }
 
-.luokui-admin-section-actions .build-tab [role='radiogroup'] {
+.luokui-admin-section-actions .build-tab [role='radiogroup'],
+#approval-header-menu [role='radiogroup'] {
   background: var(--color-segmented-control-background);
 }
 
-.luokui-admin-section-actions .build-tab [role='radio'][aria-checked='true'] {
+.luokui-admin-section-actions .build-tab [role='radio'][aria-checked='true'],
+#approval-header-menu [role='radio'][aria-checked='true'] {
   color: var(--admin-ink);
 }
 
-.luokui-admin-section-actions .build-tab [role='radiogroup'] > span[aria-hidden] {
+.luokui-admin-section-actions .build-tab [role='radiogroup'] > span[aria-hidden],
+#approval-header-menu [role='radiogroup'] > span[aria-hidden] {
   background: var(--color-segmented-control-selected-background);
   box-shadow: var(--admin-shadow-card);
 }
@@ -879,6 +882,16 @@
 }
 
 /* ---------- Module surface refinements ---------- */
+
+.luokui-admin-content[data-admin-section='sys'] [role='tablist'] {
+  gap: 2px;
+}
+
+.luokui-admin-content[data-admin-section='sys'] [role='tablist'] [role='tab'] {
+  padding-inline: 8px;
+  font-size: var(--admin-description-size);
+  white-space: nowrap;
+}
 
 .luokui-admin-content[data-admin-section='dashboard'],
 .luokui-admin-content[data-admin-section='dataset'],
