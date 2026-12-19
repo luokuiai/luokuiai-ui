@@ -53,6 +53,8 @@
 }
 
 .dark .luokui-admin-shell {
+  --admin-surface: var(--color-background-full);
+  --admin-panel-bg: var(--color-background-secondary-default);
   --admin-shadow-card: 0 1px 1px 0 rgba(0, 0, 0, 0.16);
   --admin-shadow-popup: 0 4px 6px -2px rgba(0, 0, 0, 0.16), 0 10px 15px -3px rgba(0, 0, 0, 0.28);
 }
@@ -85,6 +87,36 @@
   gap: 8px;
   margin-block-end: 10px;
   padding-inline: 6px;
+}
+
+.luokui-admin-collapse-btn {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--color-border-button-default);
+  border-radius: var(--admin-radius-md);
+  background: var(--color-background-primary-default);
+  color: var(--admin-secondary);
+  box-shadow: var(--admin-shadow-card);
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.luokui-admin-collapse-btn:hover {
+  border-color: var(--color-border-button-hover);
+  color: var(--admin-ink);
+}
+
+.luokui-admin-collapse-btn:focus-visible {
+  outline: 2px solid var(--color-border-focus-ring);
+  outline-offset: 1px;
+}
+
+.luokui-admin-collapse-btn > svg {
+  width: 15px;
+  height: 15px;
 }
 
 .luokui-admin-wordmark {
@@ -183,6 +215,7 @@
 }
 
 .luokui-admin-nav-link {
+  position: relative;
   display: flex;
   min-block-size: 34px;
   min-inline-size: 0;
@@ -190,13 +223,14 @@
   gap: 10px;
   margin-block-end: 2px;
   padding: 6px 10px;
+  border: 1px solid transparent;
   border-radius: var(--admin-radius-2lg);
   color: var(--admin-secondary);
   font-size: var(--admin-body-size);
   line-height: var(--admin-body-leading);
   font-weight: 400;
   text-decoration: none;
-  transition: background-color 140ms ease, color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
 .luokui-admin-nav-link > svg {
@@ -223,15 +257,49 @@
 }
 
 .luokui-admin-nav-link.active {
-  background: linear-gradient(180deg, var(--color-accent-600) 0%, var(--color-accent-800) 100%);
-  color: var(--color-text-white);
+  background: linear-gradient(90deg, var(--color-accent-50) 0%, var(--color-background-primary-default) 100%);
+  border-color: var(--color-accent-200);
+  color: var(--admin-ink);
   font-weight: 500;
   box-shadow: var(--admin-shadow-card);
 }
 
+.luokui-admin-nav-link.active::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 7px;
+  inline-size: 3px;
+  border-radius: 999px;
+  background: var(--color-accent-500);
+}
+
+.luokui-admin-nav-link.active > svg {
+  color: var(--color-accent-600);
+}
+
 .luokui-admin-nav-link.active:hover {
-  background: linear-gradient(180deg, var(--color-accent-500) 0%, var(--color-accent-700) 100%);
-  color: var(--color-text-white);
+  background: linear-gradient(90deg, var(--color-accent-100) 0%, var(--color-background-primary-default) 100%);
+  color: var(--admin-ink);
+}
+
+.dark .luokui-admin-nav-link.active {
+  background: linear-gradient(90deg, var(--color-pill-tab-blue-selected-background) 0%, var(--color-background-secondary-default) 100%);
+  border-color: var(--color-accent-800);
+  color: var(--color-text-primary);
+}
+
+.dark .luokui-admin-nav-link.active::before {
+  background: var(--color-accent-400);
+}
+
+.dark .luokui-admin-nav-link.active > svg {
+  color: var(--color-accent-400);
+}
+
+.dark .luokui-admin-nav-link.active:hover {
+  background: linear-gradient(90deg, var(--color-tab-count-selected-background) 0%, var(--color-background-secondary-default) 100%);
+  color: var(--color-text-primary);
 }
 
 .luokui-admin-sidebar-footer {
@@ -344,18 +412,41 @@
   font-size: var(--admin-body-size);
 }
 
+.luokui-admin-breadcrumb-sep {
+  color: var(--admin-muted);
+  font-size: var(--admin-description-size);
+  user-select: none;
+}
+
+.luokui-admin-section-actions .build-tab [role='radiogroup'] {
+  background: var(--color-segmented-control-background);
+}
+
+.luokui-admin-section-actions .build-tab [role='radio'][aria-checked='true'] {
+  color: var(--admin-ink);
+}
+
+.luokui-admin-section-actions .build-tab [role='radiogroup'] > span[aria-hidden] {
+  background: var(--color-segmented-control-selected-background);
+  box-shadow: var(--admin-shadow-card);
+}
+
 .luokui-admin-settings {
   display: grid;
   width: 30px;
   height: 30px;
   flex: none;
   place-items: center;
+  border: 1px solid var(--color-border-button-default);
   border-radius: var(--admin-radius-md);
+  background: var(--color-background-primary-default);
   color: var(--admin-secondary);
-  transition: background-color 140ms ease, color 140ms ease;
+  box-shadow: var(--admin-shadow-card);
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
 .luokui-admin-settings:hover {
+  border-color: var(--color-border-button-hover);
   background: var(--color-background-tertiary-default);
   color: var(--admin-ink);
 }
@@ -742,6 +833,10 @@
   border-block-end: 1px solid var(--admin-table-border);
 }
 
+.luokui-admin-content[data-admin-section='build'] .luokui-build-app-filters [role='combobox'] {
+  min-width: 132px;
+}
+
 .luokui-admin-table > thead > tr > th,
 .luokui-admin-content table > thead > tr > th {
   background-color: var(--color-background-secondary-default);
@@ -750,6 +845,11 @@
   line-height: var(--admin-caption-leading);
   font-weight: 500;
   white-space: nowrap;
+}
+
+.dark .luokui-admin-table > thead > tr > th,
+.dark .luokui-admin-content table > thead > tr > th {
+  background-color: var(--color-background-tertiary-default);
 }
 
 .luokui-admin-table > tbody > tr:last-child > :is(th, td),
@@ -975,6 +1075,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .luokui-admin-sidebar,
+  .luokui-admin-collapse-btn,
   .luokui-admin-cmdk-trigger,
   .luokui-admin-nav-link,
   .luokui-admin-settings,
