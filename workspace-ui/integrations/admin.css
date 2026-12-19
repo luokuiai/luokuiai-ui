@@ -36,6 +36,7 @@
   --admin-shadow-card: 0 1px 1px 0 rgba(0, 0, 0, 0.05);
   --admin-shadow-popup: 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.1);
   --luokui-build-inset: 28px;
+  --radius-control: 0.5rem;
 
   display: grid;
   grid-template:
@@ -604,9 +605,14 @@
   }
 }
 
-/* Demo filled search inputs */
-.luokui-admin-content .luokui-admin-filter-text,
-.luokui-admin-content .luokui-admin-filter-text:has(> input) {
+/* Demo filled search inputs (target actual input wrappers only, never filter bar containers) */
+.luokui-admin-content .luokui-build-app-filters {
+  background: transparent;
+  box-shadow: none;
+}
+
+.luokui-admin-content .luokui-admin-filter-text:has(> input),
+.luokui-admin-content .luokui-build-app-filters > div:has(> input) {
   min-height: 36px;
   border-color: transparent;
   border-radius: 10px;
@@ -615,8 +621,8 @@
   font-size: 14px;
 }
 
-.dark .luokui-admin-content .luokui-admin-filter-text,
-.dark .luokui-admin-content .luokui-admin-filter-text:has(> input) {
+.dark .luokui-admin-content .luokui-admin-filter-text:has(> input),
+.dark .luokui-admin-content .luokui-build-app-filters > div:has(> input) {
   box-shadow: inset 0 0 0 1px rgba(64, 64, 64, 0.7);
 }
 
@@ -625,6 +631,21 @@
   border-color: transparent;
   font-size: 14px;
   line-height: 20px;
+}
+
+/* Standardized Select dropdown triggers across admin content */
+.luokui-admin-content [role='combobox'] {
+  min-height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-button-default);
+  background: var(--admin-panel-bg);
+  font-size: 13px;
+  box-shadow: var(--admin-shadow-card);
+  transition: border-color 140ms ease, color 140ms ease;
+}
+
+.luokui-admin-content [role='combobox']:hover {
+  border-color: var(--color-border-button-hover);
 }
 
 .luokui-admin-list-controls {
@@ -987,11 +1008,15 @@
 
 /* Clean text-only page tabs (matching Demo across /sys, /dsh, /log, /filelib) */
 .luokui-admin-page-tabs [role='tablist'] {
-  gap: 16px;
+  border-block-end: 1px solid var(--admin-divider);
+  gap: 18px;
 }
 
 .luokui-admin-page-tabs [role='tab'] {
+  padding-block: 8px;
   padding-inline: 2px;
+  font-size: 13px;
+  line-height: 20px;
   white-space: nowrap;
 }
 
@@ -1007,35 +1032,6 @@
   padding-inline: 2px;
   font-size: var(--admin-description-size);
   white-space: nowrap;
-}
-
-/* /build/client: Demo 2-column card grid on desktop */
-@media (min-width: 1024px) {
-  .luokui-admin-content[data-admin-section='build'] .luokui-workbench-fields {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: 16px;
-  }
-
-  .luokui-admin-content[data-admin-section='build'] .luokui-workbench-fields > :is(h2, [role='alert'], .luokui-workbench-span-full) {
-    grid-column: 1 / -1;
-  }
-}
-
-.luokui-admin-content[data-admin-section='build'] .luokui-workbench-group {
-  max-width: none;
-  margin-block-end: 0;
-  padding: 20px;
-  border: 1px solid var(--admin-divider);
-  border-radius: var(--admin-radius-panel);
-  background: var(--admin-panel-bg);
-}
-
-.luokui-admin-content[data-admin-section='build'] .luokui-workbench-group > .luokui-workbench-group {
-  padding: 0;
-  border: 0;
-  background: transparent;
 }
 
 /* /approval: floating two-card split layout */
