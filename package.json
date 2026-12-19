@@ -53,6 +53,7 @@
       "types": "./dist/integrations/presentation.d.ts",
       "default": "./dist/integrations/presentation.js"
     },
+    "./tokens.css": "./dist/integrations/tokens.css",
     "./package.json": "./package.json"
   },
   "bin": {

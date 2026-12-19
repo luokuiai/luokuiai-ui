@@ -1,0 +1,498 @@
+/* ---------------------------------------------------------------------------
+ * LUOKUI Design Tokens (Plain CSS Export)
+ *
+ * Single source of truth for host app color theming (BiSheng, etc.).
+ * Source: LUOKUI Admin Demo default theme (深海青 / Atmospheric Clarity).
+ *
+ * Compatibility: plain hex / rgba() values only — safe for Chromium 108+
+ * (avoids modern CSS color functions, custom-property registration, Tailwind
+ * directives, and frosted-glass filters).
+ *
+ * Usage:
+ *   Import `@luokui/ui/tokens.css` after host base styles.
+ *   - Default theme (深海青): `:root` (light) and `.dark` (dark).
+ *   - Optional presets on <html>:
+ *       data-lk-theme="classic-blue"   (经典蓝 / Classic Blue)
+ *       data-lk-theme="emerald"        (翠绿 / Emerald)
+ *       data-lk-theme="violet"         (暮紫 / Violet)
+ *     Combine with `.dark` on <html> for dark mode presets.
+ *   Semantic tokens that reference `var(--color-accent-*)` stay linked so
+ *   overriding the 50–950 accent ramp re-tints interactive surfaces.
+ * --------------------------------------------------------------------------- */
+
+:root {
+  /* Accent ramp (深海青 / Deep Teal default) */
+  --color-accent-50: #eef8f7;
+  --color-accent-100: #d9f0ee;
+  --color-accent-200: #b5e2de;
+  --color-accent-300: #7ed0cb;
+  --color-accent-400: #28b5b8;
+  --color-accent-500: #14848f;
+  --color-accent-600: #0f6d77;
+  --color-accent-700: #135862;
+  --color-accent-800: #1a4852;
+  --color-accent-900: #163b44;
+  --color-accent-950: #14353d;
+
+  /* Foreground & icons */
+  --color-foreground-disabled: #a1a1a1;
+  --color-foreground-disabled-danger: #ffa2a2;
+  --color-foreground-full: #ffffff;
+  --color-foreground-icon-disabled: #d4d4d4;
+  --color-foreground-icon-error: #e7000b;
+  --color-foreground-icon-hover: #000000;
+  --color-foreground-icon-primary: #0a0a0a;
+  --color-foreground-icon-quaternary: #d4d4d4;
+  --color-foreground-icon-secondary: #737373;
+  --color-foreground-icon-tertiary: #a1a1a1;
+
+  /* Text */
+  --color-text-destructive: #ab1016;
+  --color-text-disabled: #d4d4d4;
+  --color-text-disabled-danger: #ffa2a2;
+  --color-text-error-placeholder: #ff6467;
+  --color-text-error-primary: #fb2c36;
+  --color-text-placeholder: #a1a1a1;
+  --color-text-primary: #0a0a0a;
+  --color-text-secondary: #737373;
+  --color-text-tertiary: #a1a1a1;
+  --color-text-white: #ffffff;
+
+  /* Background */
+  --color-background-full: #ffffff;
+  --color-background-inner-default: #ffffff;
+  --color-background-primary-active: #ebebeb;
+  --color-background-primary-default: #ffffff;
+  --color-background-primary-disabled: #f7f7f7;
+  --color-background-primary-hover: #f7f7f7;
+  --color-background-quaternary-default: #d4d4d4;
+  --color-background-quaternary-error: #ffc9c9;
+  --color-background-quaternary-hover: #a1a1a1;
+  --color-background-recent-hire-role: #f7f7f7;
+  --color-background-secondary-default: #f7f7f7;
+  --color-background-secondary-hover: #ebebeb;
+  --color-background-tertiary-default: #ebebeb;
+  --color-background-tertiary-error: #ffe2e2;
+  --color-background-tertiary-hover: #d4d4d4;
+
+  /* Border & focus ring */
+  --color-border-ai-profile-card: #ebebeb;
+  --color-border-button-active: #a1a1a1;
+  --color-border-button-default: #ebebeb;
+  --color-border-button-group: #ebebeb;
+  --color-border-button-hover: #d4d4d4;
+  --color-border-button-white: #ffffff;
+  --color-border-checkbox-active: #a1a1a1;
+  --color-border-checkbox-default: #d4d4d4;
+  --color-border-checkbox-hover: #a1a1a1;
+  --color-border-checkbox-white: #ffffff;
+  --color-border-component-detail-container: #ebebeb;
+  --color-border-error-default: #fb2c36;
+  --color-border-focus-ring: var(--color-accent-500);
+  --color-border-sidebar-profile-hover: #d4d4d4;
+  --color-border-table: #ebebeb;
+  --color-separator-border: #ebebeb;
+  --color-separator-border-strong: #ebebeb;
+
+  /* Controls & badges */
+  --color-badge-neutral-background: #ebebeb;
+  --color-badge-new-background: var(--color-accent-100);
+  --color-badge-new-text: var(--color-accent-600);
+  --color-button-ghost-active: var(--color-accent-300);
+  --color-button-ghost-background: var(--color-accent-100);
+  --color-button-ghost-disabled: var(--color-accent-50);
+  --color-button-ghost-disabled-foreground: var(--color-accent-300);
+  --color-button-ghost-foreground: var(--color-accent-700);
+  --color-button-ghost-hover: var(--color-accent-200);
+  --color-button-primary-disabled-foreground: #a1a1a1;
+  --color-control-indicator-background: #ffffff;
+  --color-control-indicator-background-subtle: #f7f7f7;
+  --color-date-range-background: var(--color-accent-100);
+  --color-date-range-edge-background: var(--color-accent-300);
+  --color-dropdown-item-hover-background: #f7f7f7;
+  --color-icon-button-disabled-foreground: #d4d4d4;
+  --color-input-disabled-background: #f7f7f7;
+  --color-input-disabled-foreground: #d4d4d4;
+  --color-input-disabled-text: #d4d4d4;
+  --color-kbd-background: #d4d4d4;
+  --color-kbd-foreground: #737373;
+  --color-kbd-subtle-background: #ebebeb;
+  --color-pill-tab-blue-hover-background: #f7f7f7;
+  --color-pill-tab-blue-selected-background: var(--color-accent-50);
+  --color-segmented-control-background: #f7f7f7;
+  --color-segmented-control-selected-background: #ffffff;
+  --color-switch-off-chip-end: #f7f7f7;
+  --color-switch-off-chip-start: #ffffff;
+  --color-switch-on-chip-end: #135b65;
+  --color-switch-on-chip-start: #127b86;
+  --color-tab-count-selected-background: var(--color-accent-100);
+
+  /* Status & notifications */
+  --color-notification-center-background: #ffffff;
+  --color-notification-error-background: #ffe4e6;
+  --color-notification-error-foreground: #ec003f;
+  --color-notification-information-background: #dbeafe;
+  --color-notification-information-foreground: #155dfc;
+  --color-notification-success-background: #ecfcca;
+  --color-notification-success-foreground: #5ea500;
+  --color-state-success-base: #d8f999;
+  --color-state-success-text: #3c6300;
+  --color-status-blue-background: #bedbff;
+  --color-status-blue-text: #193cb8;
+  --color-status-cyan-background: #a2f4fd;
+  --color-status-cyan-text: #005f78;
+  --color-status-dot-green-halo: #dcfce7;
+  --color-status-dot-indigo-halo: #e0e7ff;
+  --color-status-dot-yellow-halo: #fff085;
+  --color-status-lime-background: #d8f999;
+  --color-status-lime-text: #3c6300;
+  --color-status-orange-background: #ffd6a7;
+  --color-status-orange-text: #9f2d00;
+  --color-status-purple-background: #f3e8ff;
+  --color-status-purple-text: #9810fa;
+  --color-status-rose-background: #ffccd3;
+  --color-status-rose-text: #a50036;
+  --color-status-yellow-background: #fff085;
+  --color-status-yellow-text: #894b00;
+
+  /* Charts */
+  --color-chart-1: #00d5be;
+  --color-chart-1-active: #00bba7;
+  --color-chart-2: #9ae600;
+  --color-chart-2-active: #7ccf00;
+  --color-chart-3: #fb64b6;
+  --color-chart-3-active: #f6339a;
+  --color-chart-4: #00bcff;
+  --color-chart-4-active: #00a6f4;
+  --color-chart-5: #c27aff;
+  --color-chart-5-active: #ad46ff;
+  --color-chart-6: #3392ff;
+  --color-chart-6-active: #2b7fff;
+  --color-chart-7: #00d492;
+  --color-chart-7-active: #00bc7d;
+  --color-chart-8: #fdc700;
+  --color-chart-8-active: #f0b100;
+  --color-chart-9: #7c86ff;
+  --color-chart-9-active: #615fff;
+  --color-chart-agents-bar: #dab2ff;
+  --color-chart-agents-bar-active: #c27aff;
+  --color-chart-cursor: #d4d4d4;
+  --color-chart-neutral: #d4d4d4;
+  --color-chart-track: #ebebeb;
+
+  /* Calendar events */
+  --color-calendar-event-blue-background: #dbeafe;
+  --color-calendar-event-blue-time: #1447e6;
+  --color-calendar-event-blue-title: #1447e6;
+  --color-calendar-event-emerald-background: #d0fae5;
+  --color-calendar-event-emerald-time: #007a55;
+  --color-calendar-event-emerald-title: #006045;
+  --color-calendar-event-lime-background: #ecfcca;
+  --color-calendar-event-lime-time: #497d00;
+  --color-calendar-event-lime-title: #3c6300;
+  --color-calendar-event-pink-background: #fce7f3;
+  --color-calendar-event-pink-time: #c6005c;
+  --color-calendar-event-pink-title: #c6005c;
+  --color-calendar-event-purple-background: #f3e8ff;
+  --color-calendar-event-purple-time: #8200db;
+  --color-calendar-event-purple-title: #8200db;
+
+  /* Ticket detail */
+  --color-ticket-detail-favorite: #ffb83c;
+  --color-ticket-detail-high-hover: #ffb86a;
+  --color-ticket-detail-low-background: #c6d2ff;
+  --color-ticket-detail-low-hover: #a3b3ff;
+  --color-ticket-detail-low-text: #372aac;
+  --color-ticket-detail-medium-hover: #ffdf20;
+  --color-ticket-detail-resource-background: #dbeafe;
+  --color-ticket-detail-resource-text: #155dfc;
+  --color-ticket-detail-surface: #ffffff;
+  --color-ticket-detail-urgent-hover: #ffa1ad;
+
+  /* Composer */
+  --color-ai-chat-composer-add-background: #f7f7f7;
+  --color-ai-chat-composer-add-hover-background: #ebebeb;
+  --color-composer-panel-add-background: #ebebeb;
+  --color-composer-panel-add-hover-background: #d4d4d4;
+  --color-composer-panel-rail-background: #f7f7f7;
+  --color-composer-panel-tab-background: #ebebeb;
+  --color-composer-panel-tile-border: #ebebeb;
+
+  /* Project board */
+  --color-project-board-empty-back: #ededed;
+  --color-project-board-empty-detail: #ffffff;
+  --color-project-board-empty-front: #d9d9d9;
+  --color-project-board-empty-middle: #e5e5e5;
+  --color-project-board-empty-panel: rgba(242, 242, 242, 0.8);
+
+  /* Docs */
+  --color-docs-code-background: #ffffff;
+  --color-docs-command-accent: #c27aff;
+  --color-docs-file-chip-background: #faf5ff;
+  --color-docs-file-chip-border: #f3e8ff;
+  --color-docs-file-chip-foreground: #ad46ff;
+  --color-docs-install-rail: #ebebeb;
+
+  /* Misc UI */
+  --color-agent-progress-ring: #404040;
+  --color-avatar-neutral-background: #d4d4d4;
+  --color-file-upload-icon-background: #d4d4d4;
+  --color-file-upload-icon-foreground: #a1a1a1;
+  --color-file-upload-icon-foreground-hover: #737373;
+  --color-questionnaire-key-background: #f7f7f7;
+  --color-questionnaire-key-hover-background: #ebebeb;
+  --color-stat-card-icon-background: #ffffff;
+  --color-team-menu-count-background: #ebebeb;
+  --color-team-menu-count-foreground: #737373;
+  --color-theme-toggle-sidebar-background: #ebebeb;
+  --color-theme-toggle-sidebar-selected-background: #ffffff;
+}
+
+.dark {
+  /* Foreground & icons */
+  --color-foreground-disabled: #404040;
+  --color-foreground-disabled-danger: #ff6467;
+  --color-foreground-full: #404040;
+  --color-foreground-icon-disabled: #262626;
+  --color-foreground-icon-error: #ff6467;
+  --color-foreground-icon-hover: #ffffff;
+  --color-foreground-icon-primary: #fafafa;
+  --color-foreground-icon-quaternary: #404040;
+  --color-foreground-icon-tertiary: #525252;
+
+  /* Text */
+  --color-text-destructive: #df3a42;
+  --color-text-disabled: #262626;
+  --color-text-error-primary: #ff6467;
+  --color-text-primary: #fafafa;
+  --color-text-tertiary: #525252;
+
+  /* Background */
+  --color-background-full: #121212;
+  --color-background-inner-default: rgba(38, 38, 38, 0.6);
+  --color-background-primary-active: #262626;
+  --color-background-primary-default: #262626;
+  --color-background-primary-disabled: #262626;
+  --color-background-primary-hover: rgba(64, 64, 64, 0.6);
+  --color-background-quaternary-default: #404040;
+  --color-background-quaternary-hover: #525252;
+  --color-background-recent-hire-role: rgba(23, 23, 23, 0.6);
+  --color-background-secondary-default: #171717;
+  --color-background-secondary-hover: #262626;
+  --color-background-tertiary-default: #262626;
+  --color-background-tertiary-error: rgba(70, 8, 9, 0.6);
+  --color-background-tertiary-hover: #404040;
+
+  /* Border & focus ring */
+  --color-border-ai-profile-card: #262626;
+  --color-border-button-active: #525252;
+  --color-border-button-default: #404040;
+  --color-border-button-group: rgba(82, 82, 82, 0.6);
+  --color-border-button-hover: #737373;
+  --color-border-button-white: #27272a;
+  --color-border-checkbox-active: #737373;
+  --color-border-checkbox-default: #404040;
+  --color-border-checkbox-hover: #737373;
+  --color-border-component-detail-container: #262626;
+  --color-border-error-default: #ff6467;
+  --color-border-focus-ring: #14848f;
+  --color-border-sidebar-profile-hover: #525252;
+  --color-border-table: #262626;
+  --color-separator-border: #262626;
+  --color-separator-border-strong: rgba(64, 64, 64, 0.6);
+
+  /* Controls & badges */
+  --color-badge-neutral-background: #262626;
+  --color-badge-new-background: var(--color-accent-950);
+  --color-badge-new-text: var(--color-accent-400);
+  --color-button-ghost-active: var(--color-accent-700);
+  --color-button-ghost-background: var(--color-accent-900);
+  --color-button-ghost-disabled: #262626;
+  --color-button-ghost-disabled-foreground: #525252;
+  --color-button-ghost-foreground: var(--color-accent-300);
+  --color-button-ghost-hover: var(--color-accent-800);
+  --color-button-primary-disabled-foreground: #737373;
+  --color-date-range-background: var(--color-accent-950);
+  --color-date-range-edge-background: var(--color-accent-800);
+  --color-dropdown-item-hover-background: rgba(64, 64, 64, 0.6);
+  --color-icon-button-disabled-foreground: #737373;
+  --color-input-disabled-background: rgba(38, 38, 38, 0.302);
+  --color-input-disabled-foreground: #525252;
+  --color-input-disabled-text: rgba(115, 115, 115, 0.4);
+  --color-kbd-background: #404040;
+  --color-kbd-foreground: #a1a1a1;
+  --color-kbd-subtle-background: #404040;
+  --color-pill-tab-blue-hover-background: #262626;
+  --color-pill-tab-blue-selected-background: rgba(20, 53, 61, 0.6);
+  --color-segmented-control-background: #121212;
+  --color-segmented-control-selected-background: #262626;
+  --color-switch-off-chip-end: #262626;
+  --color-switch-off-chip-start: #262626;
+  --color-tab-count-selected-background: rgba(26, 72, 82, 0.6);
+
+  /* Status & notifications */
+  --color-notification-center-background: #171717;
+  --color-notification-error-background: rgba(165, 0, 54, 0.502);
+  --color-notification-error-foreground: #ffa1ad;
+  --color-notification-information-background: rgba(25, 60, 184, 0.502);
+  --color-notification-information-foreground: #8ec5ff;
+  --color-notification-success-background: rgba(60, 99, 0, 0.502);
+  --color-notification-success-foreground: #bbf451;
+  --color-status-blue-background: rgba(22, 36, 86, 0.6);
+  --color-status-blue-text: #8ec5ff;
+  --color-status-cyan-background: rgba(5, 51, 69, 0.6);
+  --color-status-cyan-text: #00d3f2;
+  --color-status-dot-green-halo: rgba(1, 102, 48, 0.4);
+  --color-status-dot-indigo-halo: rgba(55, 42, 172, 0.4);
+  --color-status-dot-yellow-halo: rgba(137, 75, 0, 0.4);
+  --color-status-lime-background: rgba(25, 46, 3, 0.6);
+  --color-status-lime-text: #7ccf00;
+  --color-status-orange-background: rgba(68, 19, 6, 0.6);
+  --color-status-orange-text: #ff6900;
+  --color-status-purple-background: rgba(89, 22, 139, 0.502);
+  --color-status-purple-text: #dab2ff;
+  --color-status-rose-background: rgba(77, 2, 24, 0.6);
+  --color-status-rose-text: #ff2056;
+  --color-status-yellow-background: rgba(67, 32, 4, 0.6);
+  --color-status-yellow-text: #f0b100;
+
+  /* Charts */
+  --color-chart-agents-bar: #ad46ff;
+  --color-chart-agents-bar-active: #9810fa;
+  --color-chart-cursor: #404040;
+  --color-chart-neutral: #262626;
+  --color-chart-track: #262626;
+
+  /* Calendar events */
+  --color-calendar-event-blue-background: #162456;
+  --color-calendar-event-blue-time: #8ec5ff;
+  --color-calendar-event-blue-title: #8ec5ff;
+  --color-calendar-event-emerald-background: #002c22;
+  --color-calendar-event-emerald-time: #5ee9b5;
+  --color-calendar-event-emerald-title: #5ee9b5;
+  --color-calendar-event-lime-background: #192e03;
+  --color-calendar-event-lime-time: #bbf451;
+  --color-calendar-event-lime-title: #bbf451;
+  --color-calendar-event-pink-background: #510424;
+  --color-calendar-event-pink-time: #fda5d5;
+  --color-calendar-event-pink-title: #fda5d5;
+  --color-calendar-event-purple-background: #3c0366;
+  --color-calendar-event-purple-time: #dab2ff;
+  --color-calendar-event-purple-title: #dab2ff;
+
+  /* Ticket detail */
+  --color-ticket-detail-high-hover: rgba(68, 19, 6, 0.8);
+  --color-ticket-detail-low-background: rgba(30, 26, 77, 0.6);
+  --color-ticket-detail-low-hover: rgba(30, 26, 77, 0.8);
+  --color-ticket-detail-low-text: #a3b3ff;
+  --color-ticket-detail-medium-hover: rgba(67, 32, 4, 0.8);
+  --color-ticket-detail-resource-background: rgba(22, 36, 86, 0.6);
+  --color-ticket-detail-resource-text: #8ec5ff;
+  --color-ticket-detail-surface: #121212;
+  --color-ticket-detail-urgent-hover: rgba(77, 2, 24, 0.8);
+
+  /* Composer */
+  --color-ai-chat-composer-add-background: #404040;
+  --color-ai-chat-composer-add-hover-background: #525252;
+  --color-composer-panel-add-background: #404040;
+  --color-composer-panel-add-hover-background: #525252;
+  --color-composer-panel-rail-background: rgba(23, 23, 23, 0.502);
+  --color-composer-panel-tab-background: rgba(64, 64, 64, 0.502);
+  --color-composer-panel-tile-border: rgba(255, 255, 255, 0.141);
+
+  /* Project board */
+  --color-project-board-empty-back: #464646;
+  --color-project-board-empty-detail: #737373;
+  --color-project-board-empty-front: #2d2d2d;
+  --color-project-board-empty-middle: #404040;
+  --color-project-board-empty-panel: rgba(38, 38, 38, 0.6);
+
+  /* Docs */
+  --color-docs-code-background: #121212;
+  --color-docs-file-chip-background: rgba(60, 3, 102, 0.502);
+  --color-docs-file-chip-border: #6e11b0;
+  --color-docs-file-chip-foreground: #c27aff;
+  --color-docs-install-rail: rgba(38, 38, 38, 0.6);
+
+  /* Misc UI */
+  --color-agent-progress-ring: rgba(255, 255, 255, 0.502);
+  --color-avatar-neutral-background: #262626;
+  --color-file-upload-icon-background: #525252;
+  --color-file-upload-icon-foreground-hover: #d4d4d4;
+  --color-questionnaire-key-background: #404040;
+  --color-questionnaire-key-hover-background: #525252;
+  --color-stat-card-icon-background: #262626;
+  --color-team-menu-count-background: #404040;
+  --color-team-menu-count-foreground: #a1a1a1;
+  --color-theme-toggle-sidebar-background: #262626;
+  --color-theme-toggle-sidebar-selected-background: #404040;
+}
+
+/* Preset: 经典蓝 / Classic Blue */
+:root[data-lk-theme="classic-blue"] {
+  --color-accent-50: #eff6ff;
+  --color-accent-100: #dbeafe;
+  --color-accent-200: #bedbff;
+  --color-accent-300: #8ec5ff;
+  --color-accent-400: #51a2ff;
+  --color-accent-500: #2b7fff;
+  --color-accent-600: #155dfc;
+  --color-accent-700: #1447e6;
+  --color-accent-800: #193cb8;
+  --color-accent-900: #1c398e;
+  --color-accent-950: #162456;
+  --color-switch-on-chip-end: #144be9;
+  --color-switch-on-chip-start: #2273fe;
+}
+
+.dark[data-lk-theme="classic-blue"] {
+  --color-badge-new-background: rgba(22, 36, 86, 0.502);
+  --color-pill-tab-blue-selected-background: rgba(22, 36, 86, 0.6);
+  --color-tab-count-selected-background: rgba(25, 60, 184, 0.6);
+}
+
+/* Preset: 翠绿 / Emerald */
+:root[data-lk-theme="emerald"] {
+  --color-accent-50: #ecfdf5;
+  --color-accent-100: #d0fae5;
+  --color-accent-200: #a4f4cf;
+  --color-accent-300: #5ee9b5;
+  --color-accent-400: #00d492;
+  --color-accent-500: #00bc7d;
+  --color-accent-600: #009966;
+  --color-accent-700: #007a55;
+  --color-accent-800: #006045;
+  --color-accent-900: #004f3b;
+  --color-accent-950: #002c22;
+  --color-switch-on-chip-end: #007f58;
+  --color-switch-on-chip-start: #00af74;
+}
+
+.dark[data-lk-theme="emerald"] {
+  --color-badge-new-background: rgba(0, 44, 34, 0.502);
+  --color-pill-tab-blue-selected-background: rgba(0, 44, 34, 0.6);
+  --color-tab-count-selected-background: rgba(0, 96, 69, 0.6);
+}
+
+/* Preset: 暮紫 / Violet */
+:root[data-lk-theme="violet"] {
+  --color-accent-50: #f5f3ff;
+  --color-accent-100: #ede9fe;
+  --color-accent-200: #ddd6ff;
+  --color-accent-300: #c4b4ff;
+  --color-accent-400: #a684ff;
+  --color-accent-500: #8e51ff;
+  --color-accent-600: #7f22fe;
+  --color-accent-700: #7008e7;
+  --color-accent-800: #5d0ec0;
+  --color-accent-900: #4d179a;
+  --color-accent-950: #2f0d68;
+  --color-switch-on-chip-end: #730eeb;
+  --color-switch-on-chip-start: #8843ff;
+}
+
+.dark[data-lk-theme="violet"] {
+  --color-badge-new-background: rgba(47, 13, 104, 0.502);
+  --color-pill-tab-blue-selected-background: rgba(47, 13, 104, 0.6);
+  --color-tab-count-selected-background: rgba(93, 14, 192, 0.6);
+}
