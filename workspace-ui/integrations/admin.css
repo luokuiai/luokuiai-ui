@@ -801,6 +801,12 @@
   text-align: center;
 }
 
+.luokui-build-card-create > :first-child {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
 .luokui-build-card-create > :nth-child(2) {
   height: auto;
   min-height: 36px;
@@ -841,7 +847,7 @@
 }
 
 .luokui-admin-content[data-admin-section='build'] .luokui-build-app-filters [role='combobox'] {
-  min-width: 132px;
+  min-width: 112px;
 }
 
 .luokui-admin-table > thead > tr > th,
@@ -887,14 +893,183 @@
 
 /* ---------- Module surface refinements ---------- */
 
+/* Clean text-only page tabs (matching Demo across /sys, /dsh, /log, /filelib) */
+.luokui-admin-page-tabs [role='tablist'] {
+  gap: 16px;
+}
+
+.luokui-admin-page-tabs [role='tab'] {
+  padding-inline: 2px;
+  white-space: nowrap;
+}
+
+.luokui-admin-page-tabs [role='tab'] > svg {
+  display: none;
+}
+
 .luokui-admin-content[data-admin-section='sys'] [role='tablist'] {
-  gap: 2px;
+  gap: 14px;
 }
 
 .luokui-admin-content[data-admin-section='sys'] [role='tablist'] [role='tab'] {
-  padding-inline: 8px;
+  padding-inline: 2px;
   font-size: var(--admin-description-size);
   white-space: nowrap;
+}
+
+/* /build/client: Demo 2-column card grid on desktop */
+@media (min-width: 1024px) {
+  .luokui-admin-content[data-admin-section='build'] .luokui-workbench-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+  }
+
+  .luokui-admin-content[data-admin-section='build'] .luokui-workbench-fields > :is(h2, [role='alert'], .luokui-workbench-span-full) {
+    grid-column: 1 / -1;
+  }
+}
+
+.luokui-admin-content[data-admin-section='build'] .luokui-workbench-group {
+  margin-block-end: 0;
+  padding: 20px;
+  border: 1px solid var(--admin-divider);
+  border-radius: var(--admin-radius-panel);
+  background: var(--admin-panel-bg);
+}
+
+.luokui-admin-content[data-admin-section='build'] .luokui-workbench-group > .luokui-workbench-group {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* /approval: floating two-card split layout */
+.luokui-admin-content[data-admin-section='approval'] > div > .flex.flex-1.overflow-hidden {
+  gap: 16px;
+  padding: 16px var(--luokui-build-inset);
+  background: var(--admin-panel-bg);
+}
+
+.luokui-admin-content[data-admin-section='approval'] > div > .flex.flex-1.overflow-hidden > aside {
+  border: 1px solid var(--admin-divider);
+  border-radius: var(--admin-radius-panel);
+  background: var(--color-background-secondary-default);
+  overflow: hidden;
+}
+
+.dark .luokui-admin-content[data-admin-section='approval'] > div > .flex.flex-1.overflow-hidden > aside {
+  background: var(--color-background-tertiary-default);
+}
+
+.luokui-admin-content[data-admin-section='approval'] > div > .flex.flex-1.overflow-hidden > aside > div:first-child {
+  border-block-end-color: var(--admin-divider);
+}
+
+.luokui-admin-content[data-admin-section='approval'] > div > .flex.flex-1.overflow-hidden > aside > div:first-child button {
+  background: var(--color-accent-600);
+  border-color: var(--color-accent-600);
+  color: #ffffff;
+}
+
+.luokui-admin-content[data-admin-section='approval'] > div > .flex.flex-1.overflow-hidden > aside + div {
+  border: 1px solid var(--admin-divider);
+  border-radius: var(--admin-radius-panel);
+  background: var(--admin-panel-bg);
+  overflow-y: auto;
+}
+
+/* /sys: floating two-card split layout for Organization & Members */
+.luokui-admin-content[data-admin-section='sys'] [role='tabpanel'][data-state='active'] > div > .flex.h-full.min-h-0.overflow-hidden {
+  gap: 16px;
+  padding-block: 16px;
+}
+
+.luokui-admin-content[data-admin-section='sys'] [role='tabpanel'][data-state='active'] > div > .flex.h-full.min-h-0.overflow-hidden > div:first-child {
+  border: 1px solid var(--admin-divider);
+  border-radius: var(--admin-radius-panel);
+  background: var(--admin-panel-bg);
+  padding: 16px;
+}
+
+.luokui-admin-content[data-admin-section='sys'] [role='tabpanel'][data-state='active'] > div > .flex.h-full.min-h-0.overflow-hidden > div:last-child {
+  border: 1px solid var(--admin-divider);
+  border-radius: var(--admin-radius-panel);
+  background: var(--admin-panel-bg);
+  padding: 16px;
+  overflow-x: auto;
+}
+
+/* /dsh: clean two-row header + bordered tables */
+.luokui-admin-content[data-admin-section='dsh'] [data-dsh-header] {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.luokui-admin-content[data-admin-section='dsh'] [data-dsh-header] > div:last-child {
+  align-self: flex-start;
+}
+
+/* /filelib: floating two-card Knowledge Space layout */
+.luokui-admin-content[data-admin-section='knowledge'] [role='tabpanel'] > .flex.h-full.min-h-0 {
+  gap: 16px;
+  padding-block: 16px;
+}
+
+.luokui-admin-content[data-admin-section='knowledge'] [role='tabpanel'] > .flex.h-full.min-h-0 > :is(aside, div:first-child) {
+  border: 1px solid var(--admin-divider);
+  border-radius: var(--admin-radius-panel);
+  background: var(--color-background-secondary-default);
+  overflow: hidden;
+}
+
+.dark .luokui-admin-content[data-admin-section='knowledge'] [role='tabpanel'] > .flex.h-full.min-h-0 > :is(aside, div:first-child) {
+  background: var(--color-background-tertiary-default);
+}
+
+.luokui-admin-content[data-admin-section='knowledge'] [role='tabpanel'] > .flex.h-full.min-h-0 > main {
+  border: 1px solid var(--admin-divider);
+  border-radius: var(--admin-radius-panel);
+  background: var(--admin-panel-bg);
+}
+
+/* /dashboard: borderless header aligned with inset + pill action buttons + soft cards */
+.luokui-admin-content[data-admin-section='dashboard'] [class*='border-b'] {
+  border-block-end-color: transparent;
+}
+
+.luokui-admin-content[data-admin-section='dashboard'] .flex.min-h-\[52px\] {
+  padding-inline: var(--luokui-build-inset);
+}
+
+.luokui-admin-content[data-admin-section='dashboard'] [role='group'],
+.luokui-admin-content[data-admin-section='dashboard'] .inline-flex:has(> button + button) {
+  gap: 8px;
+}
+
+.luokui-admin-content[data-admin-section='dashboard'] .inline-flex:has(> button + button) > button {
+  border-radius: var(--admin-radius-md);
+  border: 1px solid var(--color-border-button-default);
+}
+
+.luokui-admin-content[data-admin-section='dashboard'] #view-panne .react-grid-item > div {
+  border: 1px solid var(--admin-divider);
+  border-radius: var(--admin-radius-panel);
+}
+
+/* /log & /dsh: soft bordered tables and toned-down empty state illustration */
+.luokui-admin-content:is([data-admin-section='log'], [data-admin-section='dsh']) .overflow-auto:has(> table),
+.luokui-admin-content:is([data-admin-section='log'], [data-admin-section='dsh']) .overflow-x-auto:has(> table) {
+  border: 1px solid var(--admin-divider);
+  border-radius: 14px;
+  background: var(--admin-panel-bg);
+}
+
+.luokui-admin-content[data-admin-section='log'] svg.size-16,
+.luokui-admin-content[data-admin-section='log'] img[alt] {
+  filter: grayscale(0.45) hue-rotate(-30deg);
 }
 
 .luokui-admin-content[data-admin-section='dashboard'],
